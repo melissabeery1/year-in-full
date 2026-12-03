@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year in Full</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>
+:root{
+  --bg:#1a1418;--bg2:#221a20;--ink:#f3ece4;--soft:#d9cdc4;--brass:#e7cfa6;--line:rgba(231,207,166,.22);
+  --d:Didot,"Bodoni Moda","Bodoni 72",Georgia,serif;--t:"Newsreader",Georgia,serif;
+  --pad:clamp(16px,5vw,96px);--gap:clamp(24px,3.5vw,72px)
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--t);font-size:clamp(18px,1.25vw,22px);line-height:1.6;-webkit-font-smoothing:antialiased}
+.lab{font-family:var(--d);font-size:clamp(12px,.9vw,15px);letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+.hero{position:relative;min-height:88vh;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--pad);background:linear-gradient(to bottom,rgba(26,20,24,.15),rgba(26,20,24,.55) 55%,var(--bg)),linear-gradient(to bottom,#3b3450,#8a6a86 45%,#c99a8e 70%,#2a1f27)}
+.hero h1{font-family:var(--d);font-weight:400;font-size:clamp(44px,8.4vw,200px);line-height:.92;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;margin:18px 0 28px}
+.hero .sub{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);font-size:clamp(19px,1.45vw,26px);color:var(--soft)}
+section{padding:clamp(56px,7vw,130px) var(--pad);border-top:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:clamp(28px,3vw,52px)}
+h2{font-family:var(--d);font-weight:400;font-size:clamp(40px,5vw,96px);line-height:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.read p+p{margin-top:.8em}
+.short{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,34px) var(--gap)}
+.short div{border-top:1px solid var(--line);padding-top:14px;font-family:var(--d);font-style:italic;font-size:clamp(22px,1.7vw,32px);line-height:1.25}
+.short span{display:block;font-family:var(--t);font-style:normal;font-size:clamp(16px,1vw,19px);color:var(--soft);margin-top:8px;line-height:1.5}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2vw,34px) var(--gap)}
+.tl div{border-top:1px solid var(--line);padding-top:12px}
+.tl b{display:block;font-family:var(--d);font-weight:400;font-size:clamp(12px,.85vw,14px);letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:4px}
+.tl p{font-size:clamp(17px,1.1vw,20px);color:var(--soft);line-height:1.5}
+.pat{padding:clamp(56px,6vw,110px) var(--pad);border-top:1px solid var(--line)}
+.pat:nth-of-type(even){background:var(--bg2)}
+.pat .num{font-family:var(--d);font-style:italic;font-size:clamp(28px,2.4vw,44px);color:var(--brass)}
+.pat h3{font-family:var(--d);font-style:italic;font-weight:400;font-size:clamp(34px,3.8vw,74px);line-height:1.08;margin:10px 0 clamp(28px,3vw,48px)}
+.pat .body{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.pat .see p+p{margin-top:.8em}
+.rc{list-style:none;border-left:1px solid var(--line);padding-left:clamp(18px,2vw,32px)}
+.rc li{padding:0 0 16px;display:flex;flex-direction:column}
+.rc li b{display:block;font-family:var(--d);font-weight:400;font-size:clamp(12px,.85vw,14px);letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:2px}
+.rc i{font-style:italic}
+.shift{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.shift div{border-top:1px solid var(--line);padding-top:14px}
+.shift h4{font-family:var(--d);font-weight:400;font-style:italic;font-size:clamp(24px,1.8vw,34px);line-height:1.15;margin-bottom:10px}
+.shift p{font-size:clamp(17px,1.1vw,20px);color:var(--soft)}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2vw,36px) var(--gap)}
+.lines div{font-family:var(--d);font-style:italic;font-size:clamp(24px,2vw,38px);line-height:1.22;border-top:1px solid var(--line);padding-top:14px}
+.lines span{display:block;font-family:var(--d);font-style:normal;font-size:clamp(12px,.85vw,14px);letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-top:10px}
+.closing{padding:clamp(70px,9vw,160px) var(--pad);border-top:1px solid var(--line)}
+.closing p.big{font-family:var(--d);font-weight:400;font-size:clamp(32px,3.6vw,68px);line-height:1.18}
+.closing .grid2{margin-top:clamp(36px,4vw,64px)}
+.small{font-size:clamp(16px,1vw,18px);color:var(--soft)}
+footer{padding:28px var(--pad) 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:820px){.hero .sub,.grid2,.short,.pat .body,.lines,.shift,.tl{grid-template-columns:1fr}}
+@media (min-width:821px) and (max-width:1200px){.shift,.short,.tl{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="lab">Your year, read in full &middot; <!-- FILL: year --> &middot; private</p>
+  <h1><!-- FILL: a 2 to 4 word title taken from something real in their year --></h1>
+  <div class="sub">
+    <p><!-- FILL: why the title (one or two sentences) --></p>
+    <p>This was read in full: every message, one month at a time, then laid side by side. Nothing here is a guess. Every point has your words and a date.</p>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head"><h2>What was read</h2><span class="lab">And what wasn't</span></div>
+  <div class="grid2 read">
+    <div><p><!-- FILL: sources, message counts, months covered --></p></div>
+    <div><p><!-- FILL: what was out of reach, and a line that the page is private --></p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>The year underneath</h2><span class="lab">What the work sat on top of</span></div>
+  <div class="tl">
+    <!-- FILL: 8 to 12 of these -->
+    <div><b>Date</b><p>What happened, with <i>"their words"</i> where they have them.</p></div>
+    <div><b>Date</b><p>What happened, with <i>"their words"</i> where they have them.</p></div>
+    <div><b>Date</b><p>What happened, with <i>"their words"</i> where they have them.</p></div>
+    <div><b>Date</b><p>What happened, with <i>"their words"</i> where they have them.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>The short version</h2><span class="lab">Then the receipts</span></div>
+  <div class="short">
+    <!-- FILL: one per pattern -->
+    <div>The pattern in one sentence.<span>A short supporting line.</span></div>
+    <div>The pattern in one sentence.<span>A short supporting line.</span></div>
+    <div>The pattern in one sentence.<span>A short supporting line.</span></div>
+  </div>
+</section>
+
+<!-- FILL: one <article> per pattern, 6 to 9, deepest last -->
+<article class="pat">
+  <span class="num">01</span>
+  <h3>The pattern, in one sentence that could only be about them.</h3>
+  <div class="body">
+    <div class="see">
+      <p>What it means, in plain words.</p>
+      <p>Why it matters, or what it connects to.</p>
+    </div>
+    <ul class="rc">
+      <li><b>Date</b><span class="rt"><i>"Their exact words"</i>, set against what they did.</span></li>
+    </ul>
+  </div>
+</article>
+
+<section>
+  <div class="sec-head"><h2>What changed in you</h2><span class="lab">Inner shifts, dated</span></div>
+  <div class="shift">
+    <!-- FILL: 4 to 6 -->
+    <div><h4>From this to that</h4><p>"Their words" (date) to "their words" (date).</p></div>
+    <div><h4>From this to that</h4><p>"Their words" (date) to "their words" (date).</p></div>
+    <div><h4>From this to that</h4><p>"Their words" (date) to "their words" (date).</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Lines of the year</h2><span class="lab">Yours, verbatim</span></div>
+  <div class="lines">
+    <!-- FILL: 8 to 12, an even number -->
+    <div>Their line.<span>Date</span></div>
+    <div>Their line.<span>Date</span></div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="sec-head" style="margin-bottom:24px"><span class="lab">The year, in three sentences</span><span class="lab">The year</span></div>
+  <p class="big">Three sentences, built only from what the patterns showed, about what this year was for them.<!-- FILL --></p>
+  <div class="grid2">
+    <div><p class="lab" style="margin-bottom:12px">If you carry one thing forward</p><p><!-- FILL: one thing, in their own terms --></p></div>
+    <div><p class="lab" style="margin-bottom:12px">Practical things the reads caught</p><p class="small"><!-- FILL: keys or passwords pasted into chats, facts that don't match. Or remove this block. --></p></div>
+  </div>
+</section>
+
+<footer><span class="lab">Private &middot; read on this computer only</span><span class="lab">Made with Year in Full, a skill by <a href="https://melissaibeery.substack.com/" style="color:inherit">Melissa Beery</a></span></footer>
+
+<script>
+/* Typographic tidy: keep the first word of a sentence with the next word, and the last two words of a block together. */
+(()=>{const sel='p,h1,h2,h3,h4,li,.short div,.lines div,.tl div';
+document.querySelectorAll(sel).forEach(el=>{
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(/(\w)-(\w)/g,'$1‑$2').replace(/(\w)\/(\w)/g,'$1⁠/⁠$2').replace(/([.!?]["”’)]?\s+|^\s*)([^\s]+) (?=\S)/g,(m,a,b)=>a+b+' ')});
+  for(let k=nodes.length-1;k>=0;k--){const v=nodes[k].nodeValue;if(/\S\s+\S+\s*$/.test(v)){nodes[k].nodeValue=v.replace(/\s+(\S+)\s*$/,' $1');break}if(v.trim())break}
+});})();
+</script>
+</body>
+</html>
