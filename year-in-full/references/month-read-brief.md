@@ -12,7 +12,7 @@ It has every message the person typed into their AI tools in `<MONTH>`, with tim
 
 Write your findings to `<NOTES PATH>`, with these sections. Every point needs an exact short quote in their words, verbatim, plus its timestamp and chat name. Never pass off a paraphrase as a quote. Never invent anything.
 
-1. **What they made or were in the middle of.** Projects, for whom, how each went.
+1. **What they made or were in the middle of.** Every project, by name, including the small ones: what it was, who it was for, how it went, and the line where they were happiest about it.
 2. **Asides.** The moments they stopped giving instructions and explained themselves: why they wanted something, worries, wants, things said at the end of long sessions, emotional moments, family and the people in their life, how they were feeling. Mark anything about health, money, work disputes, immigration or private relationships as PRIVATE.
 3. **How they talk about themselves.** Self-description, self-deprecation, apologies, confidence, claims of skill or lack of it, and any moment their actions contradict their description of themselves.
 4. **What they kept asking for.** Requests and rules they repeated, in different words, and what each one protects.

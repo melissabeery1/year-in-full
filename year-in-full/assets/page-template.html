@@ -56,8 +56,17 @@ h2{font-family:var(--d);font-weight:400;font-size:clamp(40px,5vw,96px);line-heig
 .closing .grid2{margin-top:clamp(36px,4vw,64px)}
 .small{font-size:clamp(16px,1vw,18px);color:var(--soft)}
 footer{padding:28px var(--pad) 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media (max-width:820px){.hero .sub,.grid2,.short,.pat .body,.lines,.shift,.tl{grid-template-columns:1fr}}
-@media (min-width:821px) and (max-width:1200px){.shift,.short,.tl{grid-template-columns:1fr 1fr}}
+.made-intro{font-size:clamp(19px,1.45vw,26px);color:var(--soft);margin-bottom:clamp(28px,3vw,52px)}
+.made{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(30px,3vw,56px) var(--gap)}
+.made>div{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column}
+.made b{display:block;font-family:var(--d);font-weight:400;font-size:clamp(12px,.85vw,14px);letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:8px}
+.made ul{list-style:none;margin:0 0 18px}
+.made li{font-size:clamp(17px,1.1vw,20px);color:var(--soft);line-height:1.5;padding:3px 0}
+.made li em{font-style:normal;color:var(--ink)}
+.made .joy{margin-top:auto;display:flex;flex-direction:column;font-family:var(--d);font-style:italic;font-size:clamp(21px,1.5vw,28px);line-height:1.25}
+.made .joy .d{display:block;font-family:var(--d);font-style:normal;font-size:clamp(12px,.85vw,14px);letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-top:8px}
+@media (max-width:820px){.made,.hero .sub,.grid2,.short,.pat .body,.lines,.shift,.tl{grid-template-columns:1fr}}
+@media (min-width:821px) and (max-width:1200px){.made,.shift,.short,.tl{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -87,6 +96,17 @@ footer{padding:28px var(--pad) 48px;border-top:1px solid var(--line);display:fle
     <div><b>Date</b><p>What happened, with <i>"their words"</i> where they have them.</p></div>
     <div><b>Date</b><p>What happened, with <i>"their words"</i> where they have them.</p></div>
     <div><b>Date</b><p>What happened, with <i>"their words"</i> where they have them.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What you made</h2><span class="lab">The work, month by month</span></div>
+  <p class="made-intro"><!-- FILL: two or three sentences on the year's body of work, in plain counts (films, apps, essays, people they built for). --> Everything they made this year in plain counts: the films, the apps, the essays, the people they built things for. Under each month is the line where they were happiest about it.</p>
+  <div class="made">
+    <!-- FILL: one block per month that had work in it, every project named, and the line where they were happiest about it -->
+    <div><b>Month</b><ul><li><em>Thing they made</em>, what it was in a few words.</li><li><em>Thing they made</em>, who it was for.</li><li><em>Thing they made</em>, how it went.</li></ul><p class="joy"><span class="q">"Their happiest line about it"</span><span class="d">Day and month</span></p></div>
+    <div><b>Month</b><ul><li><em>Thing they made</em>, what it was in a few words.</li><li><em>Thing they made</em>, who it was for.</li><li><em>Thing they made</em>, how it went.</li></ul><p class="joy"><span class="q">"Their happiest line about it"</span><span class="d">Day and month</span></p></div>
+    <div><b>Month</b><ul><li><em>Thing they made</em>, what it was in a few words.</li><li><em>Thing they made</em>, who it was for.</li><li><em>Thing they made</em>, how it went.</li></ul><p class="joy"><span class="q">"Their happiest line about it"</span><span class="d">Day and month</span></p></div>
   </div>
 </section>
 

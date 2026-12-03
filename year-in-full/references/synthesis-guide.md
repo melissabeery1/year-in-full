@@ -34,12 +34,13 @@ Look across the notes for:
 
 - Tell the truth, and deliver it kindly. Don't soften the facts. Choose a tone that would feel like being understood, never like being caught.
 - No diagnosis, no personality types, no advice about how they should have lived, no grades.
-- Their chats are footage of their year. Don't write about how they use AI.
+- Their chats are footage of their year. Don't write about how they use AI. Do write about what they made with it: the work belongs on the page.
 - Leave out things that would only hurt, and anything they'd be ashamed to have written down. Private material can appear because the page is private, but only where it helps them see something true.
 
 ## What to write
 
 - **The year underneath:** 8 to 12 dated moments.
+- **What you made:** every month that had work in it, with each thing they made named in a few words (what it was, who it was for) and the line where they were happiest about it, verbatim and dated. Take it from section 1 of every notes file and leave nothing out because it seems small. This is the record of the work, and the patterns don't replace it: someone who built a hundred things should see all of them.
 - **The short version:** one line per pattern.
 - **Patterns:** 6 to 9. For each, a one-sentence title, two short paragraphs on what it means, and the receipts. Order them so they build, with the deepest last.
 - **What changed:** 4 to 6 dated shifts.
