@@ -1,6 +1,6 @@
 # Year in Full
 
-**Your year with AI, read in full. Private by design: it runs on your computer, and your page never leaves it.**
+**Private by design: it runs on your computer, and your page never leaves it.** Your year with AI, read in full.
 
 - Your page is a file on your computer. It's never uploaded, published or shared, there's no link to it, and it works with your Wi-Fi off.
 - Nothing comes to me. No sign-up, no tracking, no analytics.
