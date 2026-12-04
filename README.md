@@ -14,7 +14,7 @@ A Claude Code skill that reads your whole year of AI conversations, every messag
 
 <img src="docs/melissa.png" alt="Melissa Beery" width="132" align="left">
 
-**Built by [Melissa Beery](https://melissabeery.com) in two days, with Claude.** 20+ years in animation and VFX at DreamWorks, Marvel and Netflix, and a producer since 2017. Three year-in-review recaps landed on her phone in one December day, and none of them came from the place she'd done most of her thinking all year: her AI chats. She built Year in Full to read every message and hand her year back in her own words.
+**Built by [Melissa Beery](https://melissabeery.com) in two days, with Claude.** 20+ years in animation and VFX at DreamWorks, Marvel and Netflix, and a producer since 2017. Three year-in-review recaps landed on her phone in one December day, and none of them came from where she'd written down what she was making all year: her AI chats. She built Year in Full to read every message and hand her year back in her own words.
 
 **More from Melissa:** [melissabeery.com](https://melissabeery.com) · [her Substack](https://melissaibeery.substack.com)
 
