@@ -61,7 +61,7 @@ cp -R year-in-full-main/year-in-full ~/.claude/skills/
 
 Open Claude Code and say something like:
 
-> Read my year in full. My Claude export is in ~/Downloads/conversations-000.zip.
+> Read my year in full. My export is [drag your export file into the chat here].
 
 It asks everything up front in one go (where your export is, which year, your plan, and whether to choose your pictures for you or show you first), then runs without stopping. It gathers the pictures you made with AI, pulls out your words, tells you roughly how many tokens the read will take, starts one reader per month, waits for them all, then builds `year-in-full.html` in a working folder, chooses a picture for every frame, and opens it.
 
@@ -73,7 +73,7 @@ On Pro, a full year may not fit in one usage window, and that's fine. Every fini
 
 ## Privacy
 
-The skill extracts only the messages you typed and scrubs anything that looks like an API key. Claude reads those messages to write your page, the same as in any chat. The skill never uploads or publishes anything, and the page, your pictures and the `raw/` folder are saved on your computer. In image tools it only lists and downloads what you already made, and it asks before making anything new, since that can cost credits. It only uses pictures an AI made for you, from your image accounts or your chats. It never searches your folders, skips photos you uploaded to a chat, and lists every picture it picked when it hands the page over, so you can swap or drop any. Choose "Show me first" at the start if you'd rather see them before they go on the page. They contain your private messages, so keep them to yourself.
+The skill extracts only the messages you typed and scrubs anything that looks like an API key. Claude reads those messages to write your page, the same as in any chat. It opens only the export file you hand it and never looks through your folders. The skill never uploads or publishes anything, and the page, your pictures and the `raw/` folder are saved on your computer. In image tools it only lists and downloads what you already made, and it asks before making anything new, since that can cost credits. It only uses pictures an AI made for you, from your image accounts or your chats. It never searches your folders, skips photos you uploaded to a chat, and lists every picture it picked when it hands the page over, so you can swap or drop any. Choose "Show me first" at the start if you'd rather see them before they go on the page. They contain your private messages, so keep them to yourself.
 
 ## What's inside
 

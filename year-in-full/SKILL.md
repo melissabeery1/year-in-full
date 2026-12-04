@@ -15,7 +15,7 @@ Send this message as soon as the skill is installed, before you read or run anyt
 
 Ask exactly these, in this order, with these options, so every reader gets the same start. Mark the first option of each as recommended.
 
-1. **Where's your export?** Ask only if their message didn't say. Options: "In Downloads" / "Somewhere else".
+1. **Which file is your export?** Ask only if their message didn't give the file itself. Tell them to drag the file into this chat, or type its full name. There's no default for this one.
 2. **Which year should I read?** Options: the current year / another year.
 3. **Which Claude plan are you on?** Options: "Max" / "Pro". (Pro gets the note in step 3.)
 4. **Your pictures:** "Choose them for me" / "Show me first", where they see each picture before it goes on the page.
@@ -23,9 +23,9 @@ Ask exactly these, in this order, with these options, so every reader gets the s
 
 Read their export only. Don't offer Claude Code history in this message: it's a much bigger read, mostly working sessions. Include it only if they ask for it themselves.
 
-**Finding the export without looking around.** If they named the file, use that file. If they named only a folder, look in it for export names and nothing else: `conversations*.zip` or `data-*.zip` from Claude, a ChatGPT export zip (a long string of letters and numbers then a date), or a `conversations.json`. Don't list the folder, open any other file, or mention anything else that's in it, not even to say the export was the only one there. If nothing matches, or more than one does, ask for the file's name in the opening message.
+**Only the file they hand you.** Open only the exact file they dragged in or named. Never look inside a folder to find it, not even by searching for export-like names: if they say "it's in Downloads", or skip question 1, ask for the file itself. This is the one question that has no default, and the only reason the run may ask twice before it starts.
 
-If they reply "just go", or skip any question, use the recommended options: the current year, choose the pictures for them, carry on. From here on, make the calls yourself and save anything worth a second look for the hand-over.
+If they reply "just go", or skip any question other than the export file, use the recommended options: the current year, choose the pictures for them, carry on. From here on, make the calls yourself and save anything worth a second look for the hand-over.
 
 ## 1. Gather the pictures they already have
 
