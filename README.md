@@ -67,7 +67,7 @@ It asks everything up front in one go (where your export is, which year, your pl
 
 ## What it costs
 
-It reads everything on purpose, so it's never small, but it's built to be light where it can be. Before any reading starts, logs, code, data dumps and repeated pastes are squeezed out on your computer, and the script prints an estimate. A year of about 7,200 messages came out at roughly 0.8 million tokens, and a fresh run of it took 12 minutes in Claude Code on a Max plan. The month reads run on Haiku, which uses a fraction of a plan's allowance, and the stronger model only does the final comparison and writes the page.
+It reads everything on purpose, so it's never small, but it's built to be light where it can be. Before any reading starts, logs, code, data dumps and repeated pastes are squeezed out on your computer, and the script prints an estimate. A year of about 7,200 messages came out at roughly 0.8 million tokens, and a fresh run takes about 15 to 20 minutes in Claude Code on a Max plan, pictures included. The month reads run on Haiku, which uses a fraction of a plan's allowance, and the stronger model only does the final comparison and writes the page.
 
 On Pro, a full year may not fit in one usage window, and that's fine. Every finished month is saved, so a new session picks up where the last one stopped.
 
