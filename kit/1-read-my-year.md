@@ -17,9 +17,12 @@ Use code to open the export. It may be a zip or the files inside it, from Claude
 - Keep only messages from the year above.
 - Replace anything that looks like an API key or password with [key removed].
 - If a single message is longer than 4,000 characters, keep its first 1,500 and last 500.
+- Times in the export are usually UTC. Convert them to my local time zone (ask me which one if you can't tell).
 - Save one text file per month, oldest message first. Start each message with its date, time and chat name.
 
-Show me a table: month, number of messages, number of characters. Then stop and wait for me to say next.
+Then use code to count the year: total messages, words I typed, days I sent at least one message, my longest run of days in a row, my busiest month, and for each month the hour of the day I sent the most messages (in my local time). Start a file called notes.md with those numbers at the top.
+
+Show me a table: month, number of messages, number of characters, then the year's numbers. Then stop and wait for me to say next.
 
 STEP 2. Read one month each time I say next
 

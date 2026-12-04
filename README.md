@@ -2,7 +2,13 @@
 
 A Claude Code skill that reads your whole year of AI conversations, every message you typed, one month at a time, then lays the months side by side and builds you a private page of what only shows up across the year. Every point comes with your own words and a date.
 
-Made by [Melissa Beery](https://melissaibeery.substack.com/).
+<img src="docs/melissa.png" alt="Melissa Beery" width="132" align="left">
+
+**Built by [Melissa Beery](https://melissabeery.com) in two days, with Claude.** 20+ years in animation and VFX at DreamWorks, Marvel and Netflix, and a producer since 2017. Three year-in-review recaps landed on her phone in one December day, and none of them came from the place she'd done most of her thinking all year: her AI chats. She built Year in Full to read every message and hand her year back in her own words.
+
+**More from Melissa:** [melissabeery.com](https://melissabeery.com) · [her Substack](https://melissaibeery.substack.com)
+
+<br clear="left">
 
 ## Why
 
@@ -14,8 +20,10 @@ The `kit` folder does the same reading inside the AI you already use, with two p
 
 1. Download your export (see below).
 2. In ChatGPT or Claude, start a new chat, upload the export (Claude, ChatGPT or Gemini, it can read any of them), and paste `kit/1-read-my-year.md`. It sorts your year into months with code, then reads one month each time you say "next" and saves notes.md. In Claude, turn on code execution and file creation in Settings first.
-3. Start another chat, upload notes.md, and paste `kit/2-build-my-page.md`. It lays the months side by side, builds year-in-full.html, and gives you one picture for the frame: one it makes from your year, or one of your own it picks out.
-4. Save year-in-full.html and frame.jpg in the `kit` folder, next to room-stone.webp, room-sky.mp4 and room-sky.jpg, and open the page. Clouds drift past the arches, your picture stands in the frame, and tapping it opens it large with your quote underneath.
+3. Start another chat. First upload pictures from your year: 6 to 12 photos from your phone, and any pictures you made with AI. Put the date at the start of each file name, like `2026-03-17 board.jpg`. Then upload notes.md and paste `kit/2-build-my-page.md`. It lays the months side by side, builds year-in-full.html, and picks a picture for every frame by matching its date and subject to each section.
+4. Save year-in-full.html, frame.jpg and the pictures folder in the `kit` folder, next to room-stone.webp, room-sky.mp4 and room-sky.jpg, and open the page. Clouds drift past the arches, your picture stands in the room's frame, and every section has a framed picture beside it. Tap one to open it large.
+
+No pictures is fine. Any empty frame gets a painting made from that section's month and the hour you usually typed: a winter night for words you wrote at 2am in January.
 
 A full year is a lot of "next"s, roughly one per month. If a chat runs out of room, the prompt tells you how to carry on in a new one.
 
@@ -24,6 +32,7 @@ A full year is a lot of "next"s, roughly one per month. If a chat runs out of ro
 - [Claude Code](https://claude.com/claude-code). It was built and tested there.
 - Your data export from **Claude** (claude.ai → Settings → Privacy → Export data) and/or **ChatGPT** (Settings → Data controls → Export data). Claude's export email gives you a list of one-use links: download them one at a time. The one you need is `conversations`.
 - Optional: your Claude Code history, which is already on your computer.
+- Optional: pictures from your year. Photos from your phone, and anything you made in an image tool. If Runway, Higgsfield, Krea or OpenArt is connected to Claude Code, it can find what you made there.
 - Python 3 (already on a Mac).
 
 ## Install
@@ -52,20 +61,23 @@ Open Claude Code and say something like:
 
 > Read my year in full. My Claude export is in ~/Downloads/conversations-000.zip.
 
-It will ask which sources and which year, pull out your words, start one reader per month, wait for them all, then build `year-in-full.html` in a working folder and open it.
+It starts by gathering pictures from your year, then asks which sources and which year. It pulls out your words, tells you roughly how many tokens the read will take, starts one reader per month, waits for them all, then builds `year-in-full.html` in a working folder, chooses a picture for every frame, and opens it.
 
 ## What it costs
 
-It's heavy on purpose. A full year of about 13,000 messages took roughly five million tokens across 17 readers. A Max plan handles that. On Pro, run a few months at a time.
+It reads everything on purpose, so it's never small, but it's built to be light where it can be. Before any reading starts, logs, code, data dumps and repeated pastes are squeezed out on your computer, and the script prints an estimate. A year of about 7,200 messages came out at roughly 0.8 million tokens. The month reads run on Haiku, which uses a fraction of a plan's allowance, and the stronger model only does the final comparison and writes the page.
+
+On Pro, a full year may not fit in one usage window, and that's fine. Every finished month is saved, so a new session picks up where the last one stopped.
 
 ## Privacy
 
-The skill extracts only the messages you typed and scrubs anything that looks like an API key. Claude reads those messages to write your page, the same as in any chat. The skill never uploads or publishes anything, and the page and the `raw/` folder are saved on your computer. They contain your private messages, so keep them to yourself.
+The skill extracts only the messages you typed and scrubs anything that looks like an API key. Claude reads those messages to write your page, the same as in any chat. The skill never uploads or publishes anything, and the page, your pictures and the `raw/` folder are saved on your computer. In image tools it only lists and downloads what you already made, and it asks before making anything new, since that can cost credits. They contain your private messages, so keep them to yourself.
 
 ## What's inside
 
 - `SKILL.md`: the steps Claude follows
-- `scripts/extract.py`: pulls your words out of Claude, ChatGPT and Claude Code history, one file per month
+- `scripts/extract.py`: pulls your words out of Claude, ChatGPT and Claude Code history, one file per month, copies out any pictures in the export, and counts your year (words, days, your longest run)
+- `scripts/pictures.py`: dates every picture you have and keeps a catalog by month, so each frame gets one chosen on purpose
 - `references/month-read-brief.md`: what each month's reader looks for
 - `references/synthesis-guide.md`: how the months get compared, and the standard a pattern has to meet
 - `assets/`: the private page template and its room (the stone colonnade, the cloud film and its still)

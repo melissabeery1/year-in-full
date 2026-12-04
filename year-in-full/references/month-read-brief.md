@@ -8,9 +8,9 @@ You are doing a deep, careful read of one stretch of a person's own words, for a
 
 READ IN FULL, in chunks with the Read tool's offset and limit, every line, without skimming or sampling: `<RAW FILE PATHS>`
 
-It has every message the person typed into their AI tools in `<MONTH>`, with timestamp and chat or project name. Most of it is instructions and requests. Read past those for the asides.
+It has every message the person typed into their AI tools in `<MONTH>`. Each chat's messages sit under a heading with the date and the chat or project name, and each message starts with its time. Lines like `[12 lines of logs or data removed]` or `[code block, 40 lines]` mark machine output that was taken out. Most of it is instructions and requests. Read past those for the asides.
 
-Write your findings to `<NOTES PATH>`, with these sections. Every point needs an exact short quote in their words, verbatim, plus its timestamp and chat name. Never pass off a paraphrase as a quote. Never invent anything.
+Write your findings to `<NOTES PATH>`, with these sections. Every point needs an exact short quote in their words, verbatim, plus its date and chat name. Never pass off a paraphrase as a quote. Never invent anything.
 
 1. **What they made or were in the middle of.** Every project, by name, including the small ones: what it was, who it was for, how it went, and the line where they were happiest about it.
 2. **Asides.** The moments they stopped giving instructions and explained themselves: why they wanted something, worries, wants, things said at the end of long sessions, emotional moments, family and the people in their life, how they were feeling. Mark anything about health, money, work disputes, immigration or private relationships as PRIVATE.

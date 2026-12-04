@@ -8,7 +8,8 @@ Reads any mix of:
   - your Claude Code history (pass --claude-code; reads ~/.claude/projects)
 
 Writes raw/<source>-YYYY-MM.md (only the messages YOU typed, with time and chat name),
-splitting any month too big to read in one go. Long pastes are trimmed. Anything that
+splitting any month too big to read in one go. Copies any pictures in the export to
+pictures-found/ for the page's frames. Long pastes are trimmed. Anything that
 looks like an API key is replaced with [key removed]. Nothing leaves your computer.
 
 Usage:
@@ -24,8 +25,32 @@ SKIP_CC = re.compile(r'^\s*(<command-|<local-command|<system-reminder|Caveat:|\[
 MAX_CHARS = 280_000   # one reader reads one file; bigger months get split
 
 
+FENCE = re.compile(r'```[^\n]*\n(.*?)```', re.S)
+PROSE = re.compile(r'[A-Za-z]{3,} [A-Za-z]{2,} [A-Za-z]{2,}')
+
+
+def squeeze_data(t):
+    """Collapse runs of 5+ lines that hold no sentences (logs, JSON, file lists) into one marker line."""
+    out, run = [], []
+    def flush():
+        if len(run) >= 5:
+            out.append(f'[{len(run)} lines of logs or data removed]')
+        else:
+            out.extend(run)
+        run.clear()
+    for line in t.split('\n'):
+        if line.strip() and not PROSE.search(line) and (len(line.strip()) >= 25 or len(re.findall(r'[{}\[\]<>=/\\|;:_]', line)) >= 2):
+            run.append(line)
+        else:
+            flush(); out.append(line)
+    flush()
+    return '\n'.join(out)
+
+
 def clean(t):
     t = re.sub(r'<system-reminder>.*?</system-reminder>', '', t, flags=re.S).strip()
+    t = FENCE.sub(lambda m: m.group(0) if m.group(1).count('\n') <= 3 else f'[code block, {m.group(1).count(chr(10))} lines]', t)
+    t = squeeze_data(t)
     if len(t) > 4000:
         t = t[:1500] + '\n[... long paste trimmed ...]\n' + t[-500:]
     return KEY.sub('[key removed]', t)
@@ -47,8 +72,14 @@ def load_json_from(path):
 
 
 def iso(ts):
-    if isinstance(ts, (int, float)):
-        return datetime.fromtimestamp(ts, tz=timezone.utc).strftime('%Y-%m-%dT%H:%M')
+    """A timestamp in this computer's local time, so dates and hours match the person's own day."""
+    try:
+        if isinstance(ts, (int, float)):
+            return datetime.fromtimestamp(ts).strftime('%Y-%m-%dT%H:%M')
+        if ts:
+            return datetime.fromisoformat(str(ts).replace('Z', '+00:00')).astimezone().strftime('%Y-%m-%dT%H:%M')
+    except (ValueError, OSError):
+        pass
     return (ts or '')[:16]
 
 
@@ -103,7 +134,26 @@ def from_claude_code():
 
 def write_month(out, source, month, rows):
     rows.sort()
-    blocks = [f'## {ts} · {name}\n{t}\n\n' for ts, name, t in rows]
+    # Pasted the same long message again this month? Keep the first, note the repeats.
+    norm = lambda t: re.sub(r'\W+', ' ', t.lower()).strip()[:300]
+    first, again, kept = {}, collections.defaultdict(list), []
+    for ts, name, t in rows:
+        k = norm(t) if len(t) > 300 else None
+        if k and k in first:
+            again[k].append(ts[8:10].lstrip('0'))
+            continue
+        if k:
+            first[k] = len(kept)
+        kept.append([ts, name, t])
+    for k, days in again.items():
+        kept[first[k]][2] += f"\n[sent again this month on day {', '.join(days)}]"
+    # One heading per chat per day, then just the time on each message.
+    blocks, last = [], None
+    for ts, name, t in kept:
+        head = (ts[:10], name)
+        h = f'## {ts[:10]} · {name}\n' if head != last else ''
+        last = head
+        blocks.append(f'{h}[{ts[11:16]}] {t}\n\n')
     total = sum(len(b) for b in blocks)
     n = max(1, -(-total // MAX_CHARS))            # parts needed, then split evenly
     target = total / n
@@ -123,6 +173,59 @@ def write_month(out, source, month, rows):
     return names
 
 
+IMG = re.compile(r'\.(png|jpe?g|webp|gif|heic)$', re.I)
+
+
+def chatgpt_picture_info(data):
+    """In a ChatGPT export, find each picture's file id, its date, the chat, and the prompt typed just before it."""
+    info = {}
+    for c in data:
+        if 'mapping' not in c:
+            continue
+        chat = (c.get('title') or 'untitled').strip()
+        msgs = [(n or {}).get('message') or {} for n in (c.get('mapping') or {}).values()]
+        msgs = sorted((m for m in msgs if m), key=lambda m: m.get('create_time') or 0)
+        last_prompt = ''
+        for m in msgs:
+            role = (m.get('author') or {}).get('role')
+            parts = (m.get('content') or {}).get('parts') or []
+            text = ' '.join(p for p in parts if isinstance(p, str)).strip()
+            if role == 'user' and text:
+                last_prompt = text
+            for p in parts:
+                if isinstance(p, dict) and str(p.get('asset_pointer', '')).count('://'):
+                    fid = p['asset_pointer'].split('://', 1)[1]
+                    info[fid] = {'date': iso(m.get('create_time') or c.get('create_time'))[:10], 'chat': chat,
+                                 'prompt': KEY.sub('[key removed]', (text if role == 'user' else last_prompt)[:300]),
+                                 'kind': 'uploaded' if role == 'user' else 'made', 'from': 'ChatGPT export'}
+    return info
+
+
+def copy_pictures(paths, dest, info):
+    """Copy every picture inside the exports into dest, and record what we know about each in catalog.json."""
+    os.makedirs(dest, exist_ok=True)
+    cat_path = os.path.join(dest, 'catalog.json')
+    cat = json.load(open(cat_path)) if os.path.exists(cat_path) else {}
+    n = 0
+    for p in paths:
+        p = os.path.expanduser(p)
+        if not zipfile.is_zipfile(p):
+            continue
+        with zipfile.ZipFile(p) as z:
+            for name in z.namelist():
+                if not IMG.search(name) or name.startswith('__MACOSX') or z.getinfo(name).file_size < 20_000:
+                    continue
+                base = os.path.basename(name)
+                with z.open(name) as src, open(os.path.join(dest, base), 'wb') as dst:
+                    dst.write(src.read())
+                n += 1
+                meta = next((v for k, v in info.items() if base.startswith(k)), None)
+                cat[base] = meta or {'from': 'export'}
+    with open(cat_path, 'w') as f:
+        json.dump(cat, f, indent=1)
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('exports', nargs='*', help='Claude or ChatGPT export zips, folders or conversations.json files')
@@ -135,7 +238,11 @@ def main():
     os.makedirs(os.path.join(out, 'notes'), exist_ok=True)
 
     seen, by = set(), collections.defaultdict(list)
-    sources = [from_export(load_json_from(os.path.expanduser(p))) for p in a.exports]
+    loaded = [load_json_from(os.path.expanduser(p)) for p in a.exports]
+    sources = [from_export(d) for d in loaded]
+    pic_info = {}
+    for d in loaded:
+        pic_info.update(chatgpt_picture_info(d))
     if a.claude_code:
         sources.append(from_claude_code())
     for gen in sources:
@@ -158,6 +265,32 @@ def main():
             print(f'  {fn:28} {cnt:6} messages  {size // 1000:5}k chars')
         total += len(rows)
     print(f'{total} of your messages from {a.year}.')
+    # The year in numbers, counted here so the page's numbers are exact (an AI counting by eye drifts).
+    all_rows = [r for rows in by.values() for r in rows]
+    days = sorted({datetime.strptime(ts[:10], '%Y-%m-%d').date() for ts, _, _ in all_rows})
+    best = run = 1
+    for d0, d1 in zip(days, days[1:]):
+        run = run + 1 if (d1 - d0).days == 1 else 1
+        best = max(best, run)
+    per_month = collections.Counter(ts[:7] for ts, _, _ in all_rows)
+    top = per_month.most_common(1)[0]
+    stats = {'messages': len(all_rows), 'words_typed': sum(len(t.split()) for _, _, t in all_rows),
+             'days_active': len(days), 'longest_streak_days': best if days else 0,
+             'chats': len({n for _, n, _ in all_rows}),
+             'busiest_month': datetime.strptime(top[0], '%Y-%m').strftime('%B'), 'busiest_month_messages': top[1],
+             'busiest_month_key': top[0],
+             'peak_hour_by_month': {m: collections.Counter(int(ts[11:13]) for ts, _, _ in all_rows if ts[:7] == m).most_common(1)[0][0]
+                                    for m in sorted(per_month)}}
+    with open(os.path.join(out, 'stats.json'), 'w') as f:
+        json.dump(stats, f, indent=1)
+    print(f"The year in numbers (stats.json): {stats['words_typed']:,} words typed, {stats['days_active']} days active, "
+          f"longest run {stats['longest_streak_days']} days, busiest month {stats['busiest_month']}.")
+    chars = sum(os.path.getsize(os.path.join(out, 'raw', f)) for f in os.listdir(os.path.join(out, 'raw')))
+    files = len(os.listdir(os.path.join(out, 'raw')))
+    est = round((chars / 4 + files * 12_000) * 1.25 / 100_000) / 10
+    print(f'Reading it all will take roughly {est} million tokens across {files} reads, plus the final comparison.')
+    n = copy_pictures(a.exports, os.path.join(out, 'pictures-found'), pic_info)
+    print(f'{n} pictures found in the export, copied to {out}/pictures-found.' if n else 'No pictures inside the export.')
 
 
 if __name__ == '__main__':

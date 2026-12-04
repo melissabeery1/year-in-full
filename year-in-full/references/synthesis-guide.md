@@ -48,6 +48,8 @@ Look across the notes for:
 - **Lines of the year:** 8 to 12 of their own lines, verbatim.
 - **The year in three sentences,** built only from what the patterns showed.
 - **The picture's quote:** one line of their own, with its date, to sit under the picture in the frame.
+- **Each section's month:** the month most of its quotes come from, for `data-month`. It decides which pictures can go beside it and what the painted one looks like.
+- **Captions for the section pictures:** the date each chosen picture was made, and their own words from that week.
 - **Practical things the reads caught,** if any: passwords or keys pasted into chats, facts that don't match across months.
 
 ## Writing rules for the page
