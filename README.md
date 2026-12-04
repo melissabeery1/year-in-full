@@ -12,9 +12,9 @@ A Claude Code skill that reads your whole year of AI conversations, every messag
 
 <img src="docs/year-in-full-clip.gif" alt="The Year in Full clip: recap notifications pile up, then your year opens in a stone room and scrolls through, every section beside a framed picture" width="100%">
 
-<img src="docs/melissa.png" alt="Melissa Beery" width="132" align="left">
+<img src="docs/melissa.png" alt="Melissa Beery" width="220" align="left">
 
-**Built by [Melissa Beery](https://melissabeery.com/) in two days, with Claude.** Melissa has spent 20+ years in animation and VFX, at studios like DreamWorks, Marvel and Netflix, and has produced film and television since 2017. One December morning, three year-in-review recaps landed on her phone. Each one knew a slice of her year. None of them had read the place she'd actually been thinking out loud all year: her AI chats. So she built Year in Full to read every message and hand her year back in her own words, including the parts she hadn't put together yet.
+**Built by [Melissa Beery](https://melissabeery.com/) in two days, with Claude.** Melissa has spent 20+ years in animation and VFX, working at the likes of DreamWorks, Marvel and Netflix, and has been producing film and television since 2017. One early December day, three year-in-review recaps landed on her phone, each a reflection of a specific focus. Knowing none of them would be nearly as insightful as auditing her own working history with Claude, she decided to create a custom recap reflecting on the year. She presents it to you here as Year in Full.
 
 **More from Melissa:** [melissabeery.com](https://melissabeery.com) · [her Substack](https://melissaibeery.substack.com)
 
