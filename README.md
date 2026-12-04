@@ -20,7 +20,7 @@ A Claude Code skill that reads your whole year of AI conversations, every messag
 
 <br clear="left">
 
-## Why
+## Why run Year in Full
 
 A year-in-review prompt skims. It searches your history by keyword, pulls a few snippets into one window and writes from there, so you get your own projects read back to you. The patterns worth seeing only appear when every month is read in full and then compared. That's slow work, so this skill splits it across helpers: one reader per month, then one pass that looks across all of them.
 
