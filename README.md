@@ -10,6 +10,8 @@
 
 A Claude Code skill that reads your whole year of AI conversations, every message you typed, one month at a time, then lays the months side by side and builds you a private page of what only shows up across the year. Every point comes with your own words and a date.
 
+<img src="docs/year-in-full-clip.gif" alt="The Year in Full clip: recap notifications pile up, then your year opens in a stone room and scrolls through, every section beside a framed picture" width="100%">
+
 <img src="docs/melissa.png" alt="Melissa Beery" width="132" align="left">
 
 **Built by [Melissa Beery](https://melissabeery.com) in two days, with Claude.** 20+ years in animation and VFX at DreamWorks, Marvel and Netflix, and a producer since 2017. Three year-in-review recaps landed on her phone in one December day, and none of them came from the place she'd done most of her thinking all year: her AI chats. She built Year in Full to read every message and hand her year back in her own words.
