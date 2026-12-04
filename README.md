@@ -19,11 +19,13 @@ A year-in-review prompt skims. It searches your history by keyword, pulls a few 
 The `kit` folder does the same reading inside the AI you already use, with two prompts and no website. Your export goes only to your own AI, the same company that already has those chats.
 
 1. Download your export (see below).
-2. In ChatGPT or Claude, start a new chat, upload the export (Claude, ChatGPT or Gemini, it can read any of them), and paste `kit/1-read-my-year.md`. It sorts your year into months with code, then reads one month each time you say "next" and saves notes.md. In Claude, turn on code execution and file creation in Settings first.
-3. Start another chat. First upload pictures from your year: 6 to 12 photos from your phone, and any pictures you made with AI. Put the date at the start of each file name, like `2026-03-17 board.jpg`. Then upload notes.md and paste `kit/2-build-my-page.md`. It lays the months side by side, builds year-in-full.html, and picks a picture for every frame by matching its date and subject to each section.
+2. In ChatGPT or Claude, start a new chat, upload the export (Claude or ChatGPT), and paste `kit/1-read-my-year.md`. It sorts your year into months with code, then reads one month each time you say "next" and saves notes.md. In Claude, turn on code execution and file creation in Settings first.
+3. Start another chat. If you made pictures with AI this year, upload your favourites first, with the date at the start of each file name, like `2026-03-17 board.jpg`. Only pictures an AI made, no personal photos. Then upload notes.md and paste `kit/2-build-my-page.md`. It lays the months side by side, builds year-in-full.html, and picks a picture for every frame by matching its date and subject to each section.
 4. Save year-in-full.html, frame.jpg and the pictures folder in the `kit` folder, next to room-stone.webp, room-sky.mp4 and room-sky.jpg, and open the page. Clouds drift past the arches, your picture stands in the room's frame, and every section has a framed picture beside it. Tap one to open it large.
 
 No pictures is fine. Any empty frame gets a painting made from that section's month and the hour you usually typed: a winter night for words you wrote at 2am in January.
+
+Gemini exports aren't supported for now. The kit reads Claude and ChatGPT exports only.
 
 A full year is a lot of "next"s, roughly one per month. If a chat runs out of room, the prompt tells you how to carry on in a new one.
 
@@ -32,7 +34,7 @@ A full year is a lot of "next"s, roughly one per month. If a chat runs out of ro
 - [Claude Code](https://claude.com/claude-code). It was built and tested there.
 - Your data export from **Claude** (claude.ai → Settings → Privacy → Export data) and/or **ChatGPT** (Settings → Data controls → Export data). Claude's export email gives you a list of one-use links: download them one at a time. The one you need is `conversations`.
 - Optional: your Claude Code history, which is already on your computer.
-- Optional: pictures from your year. Photos from your phone, and anything you made in an image tool. If Runway, Higgsfield, Krea or OpenArt is connected to Claude Code, it can find what you made there.
+- Optional: pictures you made with AI. If Runway, Higgsfield, Krea or OpenArt is connected to Claude Code, it finds what you made there, and pictures ChatGPT made in your chats come with your export.
 - Python 3 (already on a Mac).
 
 ## Install
@@ -61,7 +63,7 @@ Open Claude Code and say something like:
 
 > Read my year in full. My Claude export is in ~/Downloads/conversations-000.zip.
 
-It starts by gathering pictures from your year, then asks which sources and which year. It pulls out your words, tells you roughly how many tokens the read will take, starts one reader per month, waits for them all, then builds `year-in-full.html` in a working folder, chooses a picture for every frame, and opens it.
+It asks everything up front in one go (where your export is, which year, your plan, and whether to choose your pictures for you or show you first), then runs without stopping. It gathers the pictures you made with AI, pulls out your words, tells you roughly how many tokens the read will take, starts one reader per month, waits for them all, then builds `year-in-full.html` in a working folder, chooses a picture for every frame, and opens it.
 
 ## What it costs
 
@@ -71,7 +73,7 @@ On Pro, a full year may not fit in one usage window, and that's fine. Every fini
 
 ## Privacy
 
-The skill extracts only the messages you typed and scrubs anything that looks like an API key. Claude reads those messages to write your page, the same as in any chat. The skill never uploads or publishes anything, and the page, your pictures and the `raw/` folder are saved on your computer. In image tools it only lists and downloads what you already made, and it asks before making anything new, since that can cost credits. They contain your private messages, so keep them to yourself.
+The skill extracts only the messages you typed and scrubs anything that looks like an API key. Claude reads those messages to write your page, the same as in any chat. The skill never uploads or publishes anything, and the page, your pictures and the `raw/` folder are saved on your computer. In image tools it only lists and downloads what you already made, and it asks before making anything new, since that can cost credits. It only uses pictures an AI made for you, from your image accounts or your chats. It never searches your folders, skips photos you uploaded to a chat, and lists every picture it picked when it hands the page over, so you can swap or drop any. Choose "Show me first" at the start if you'd rather see them before they go on the page. They contain your private messages, so keep them to yourself.
 
 ## What's inside
 

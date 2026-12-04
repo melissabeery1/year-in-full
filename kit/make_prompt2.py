@@ -6,11 +6,11 @@ template = open(os.path.join(here, 'page-template.html')).read()
 
 PROMPT = '''# Prompt 2: Build my page
 
-Start a new chat. First upload pictures from your year: 6 to 12 photos from your phone, and any pictures you made with AI (download them from Midjourney, Runway, ChatGPT or wherever you make them). Put the date at the start of each file name, like 2026-03-17 board.jpg, so they can be matched to the right part of your year. No pictures is fine too. Then upload notes.md from the first prompt, copy everything below the line and paste it in. Use the strongest model you have for this one.
+Start a new chat. If you made pictures with AI this year, upload your favourites first (from Midjourney, Runway, Higgsfield, ChatGPT or wherever you make them). Only pictures an AI made, no personal photos. Put the date at the start of each file name, like 2026-03-17 board.jpg, so they can be matched to the right part of your year. No pictures is fine: the page paints its own. Then upload notes.md from the first prompt, copy everything below the line and paste it in. Use the strongest model you have for this one.
 
 ---
 
-I've uploaded pictures from my year, if I have any, and notes.md: notes on every message I typed to my AI this year, read one month at a time. Lay the months side by side, find what only shows up across the whole year, and build me a private page of it. It's for my eyes only.
+I've uploaded pictures I made with AI this year, if I have any, and notes.md: notes on every message I typed to my AI this year, read one month at a time. Lay the months side by side, find what only shows up across the whole year, and build me a private page of it. It's for my eyes only.
 
 FIRST, MERGE THE PEOPLE
 Make one list of everyone in the notes, with every name each person goes by (full name, nickname, initials, handle, project or folder names). People hide under several names, and someone who appears in five months under five names may be the biggest story of my year. Read each important person as one thread, from first mention to last.

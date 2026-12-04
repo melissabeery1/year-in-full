@@ -12,8 +12,8 @@ Follow these steps exactly.
 
 STEP 1. Sort my year into months
 
-Use code to open the export. It may be a zip or the files inside it, from Claude, ChatGPT or Gemini.
-- Keep only the messages I typed. In a Claude export (conversations.json) that's sender "human". In a ChatGPT export (conversations.json) it's author role "user". In a Gemini export from Google Takeout (My Activity, Gemini Apps, as JSON or HTML) it's each entry I prompted, with its time. For any other format, look at the structure first, tell me how you're telling my messages apart, then carry on.
+Use code to open the export. It may be a zip or the files inside it, from Claude or ChatGPT.
+- Keep only the messages I typed. In a Claude export (conversations.json) that's sender "human". In a ChatGPT export (conversations.json) it's author role "user". If it's any other format, tell me this kit reads Claude and ChatGPT exports only, and stop.
 - Keep only messages from the year above.
 - Replace anything that looks like an API key or password with [key removed].
 - If a single message is longer than 4,000 characters, keep its first 1,500 and last 500.

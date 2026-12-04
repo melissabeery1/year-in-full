@@ -9,28 +9,42 @@ A short recap prompt skims. It searches by keyword, pulls a few snippets into on
 
 Everything stays on this computer. Never upload the person's messages anywhere, never publish the page, and never quote it outside the page.
 
+## Before you start: one message of questions, always
+
+Send this message as soon as the skill is installed, before you read or run anything else. Don't skip it because the request sounds like "just go": asking you to start isn't an answer to these. Leave out only a question their message already answered (for example, where the export is). Half the joy is watching it happen, so this is the only time the run stops for them. After their reply, don't stop for input again until the page is open.
+
+Ask exactly these, in this order, with these options, so every reader gets the same start. Mark the first option of each as recommended.
+
+1. **Where's your export?** Ask only if their message didn't say. Options: "In Downloads" / "Somewhere else".
+2. **Which year should I read?** Options: the current year / another year.
+3. **Which Claude plan are you on?** Options: "Max" / "Pro". (Pro gets the note in step 3.)
+4. **Your pictures:** "Choose them for me" / "Show me first", where they see each picture before it goes on the page.
+5. Only if a working folder for that year already has files in `notes/`: **Carry on from your last run?** Options: "Carry on" / "Start fresh".
+
+Read their export only. Don't offer Claude Code history in this message: it's a much bigger read, mostly working sessions. Include it only if they ask for it themselves.
+
+If they reply "just go", or skip any question, use the recommended options: the current year, choose the pictures for them, carry on. From here on, make the calls yourself and save anything worth a second look for the hand-over.
+
 ## 1. Gather the pictures they already have
 
-Every section of the page sits beside a framed picture, and the best ones come from the person's own year. Collect them first, into `pictures-found` inside the working folder (`~/year-in-full-<year>`; make it now), and catalogue every one with its date and, for AI pictures, the prompt they typed. Pictures get chosen later by date and meaning, so the catalog matters more than the pile.
+Every section of the page sits beside a framed picture. The pictures come from two places only: the person's image accounts, and pictures an AI made for them in their chats. Nothing else, so nothing private or unexpected ends up on the page. Collect them first, into `pictures-found` inside the working folder (`~/year-in-full-<year>`; make it now), and catalogue every one with its date and, for AI pictures, the prompt they typed. Pictures get chosen later by date and meaning, so the catalog matters more than the pile.
 
-- **Their image accounts.** If an image tool is connected in this session (Runway, Higgsfield, Krea, OpenArt or similar), page back through what they already made this year, month by month, not just the newest page of results. Take up to 8 stills per month, spread across the month, favouring ones they made more than once or kept working on. For each one, download it and record it: `python3 scripts/pictures.py add <working folder>/pictures-found <file> --date YYYY-MM-DD --prompt "the prompt they typed" --source Runway`. Listing and downloading pictures they already have costs nothing. Never start a new generation in this step.
-- **Their photos.** Ask for 6 to 12 photos from their year, from their phone or anywhere: the desk, the trip, the dog, the launch night. Copy them in. Photos carry their own dates, and the page is better with their life in it. This is the main source for anyone who doesn't make AI images.
-- **AI pictures on their computer.** Ask if they keep AI pictures anywhere (Downloads, a Midjourney folder) and copy in the ones they point to.
-- **Their export.** ChatGPT exports carry the images they made and uploaded. `extract.py` copies those in during step 3, with each one's date, chat and the prompt typed just before it.
+- **Their image accounts.** Image tools often show up in a session under a code-like name, so don't look for them by name. Search the session's tools for any that list past generations (look for words like generations, creations, history, recent or assets), and check every one, whatever it's called: Runway, Higgsfield, Krea, OpenArt or anything else. Page back through what they already made this year, month by month, not just the newest page of results. Take up to 8 stills per month, spread across the month, favouring ones they made more than once or kept working on. For each one, download it and record it: `python3 scripts/pictures.py add <working folder>/pictures-found <file> --date YYYY-MM-DD --prompt "the prompt they typed" --source Runway`. Listing and downloading pictures they already have costs nothing. Never start a new generation in this step.
+- **Pictures made in their chats.** ChatGPT exports carry the images it made in chat. `extract.py` copies those in during step 3, with each one's date, chat and the prompt typed just before it. Photos they uploaded into a chat are left out.
 
-Then run `python3 scripts/pictures.py build <working folder>/pictures-found`. It dates every picture (from the catalog, a photo's own date, or the file), turns iPhone `.heic` photos into `.jpg`, and writes `catalog.md` grouped by month. Tell them how many pictures you found per month and where from. It's fine to have none: the page paints its own.
+Never search their computer for pictures: not Downloads, not Desktop, not their photo library, and don't ask them to add photos. Folders hold things people would never put on this page.
+
+Then run `python3 scripts/pictures.py build <working folder>/pictures-found`. It dates every picture (from the catalog or the file) and writes `catalog.md` grouped by month. Tell them which accounts you checked and how many pictures each gave, per month. If a connected image tool gave nothing, say so and why. It's fine to have none. Plenty of people don't make AI pictures, and the page paints its own for them.
 
 ## 2. Gather the year
 
-Ask which sources to read, and help them get each one:
+Help them get each source they named:
 
 - **Claude (claude.ai):** Settings → Privacy → Export data. The email links to a list of files. Each link works once, so download them one at a time. The one that matters is `conversations`.
 - **ChatGPT:** Settings → Data controls → Export data. The email has one zip.
-- **Claude Code history:** already on this computer in `~/.claude/projects`. Ask before including it.
+- **Claude Code history:** already on this computer in `~/.claude/projects`. Include it only if they named it at the start.
 
-Ask which year to read. Default to the current year.
-
-If a working folder for that year already exists with files in `notes/`, a run was started before. Offer to carry on from there instead of starting over.
+If they chose to carry on from an earlier run, keep its `notes/` and skip the months already read.
 
 ## 3. Pull out their words
 
@@ -42,7 +56,7 @@ python3 scripts/extract.py --out ~/year-in-full-2026 --year 2026 <export.zip> [<
 
 This writes `raw/<source>-YYYY-MM.md`, holding only the messages the person typed, with time and chat name. Months too big for one read are split into parts. API keys are replaced with `[key removed]`. It also copies any pictures inside the export into `pictures-found/`. Logs, data dumps, long code blocks and repeated pastes are squeezed out first, so nobody spends tokens on them. Tell the person how many of their messages were found per month, how many pictures, and the token estimate the script prints.
 
-Then ask which plan they're on. On Max, read the whole year in one go. On Pro, say that a full year may run past one usage window, and that nothing is lost if it does: every finished month is saved, and a new session picks up where this one stopped. Offer to read a few months now and the rest later.
+On Max, read the whole year in one go. On Pro, tell them (without stopping) that a full year may run past one usage window, and that nothing is lost if it does: every finished month is saved, and a new session picks up where this one stopped.
 
 ## 4. Read every month in full
 
@@ -54,7 +68,7 @@ Wait for every read. Don't summarise early, and don't do the reads yourself by s
 
 ## 5. Lay the months side by side
 
-Read every notes file yourself. Then, before anything else, merge the people: make one list of everyone in the year, with every name each person goes by (full name, nickname, initials, handle, project or folder names), and read each one as a single thread across all the months. People hide under several names, and an unmerged list hides the biggest relationships of the year. Ask the person if two names might be the same person and the notes can't settle it.
+Read every notes file yourself. Then, before anything else, merge the people: make one list of everyone in the year, with every name each person goes by (full name, nickname, initials, handle, project or folder names), and read each one as a single thread across all the months. People hide under several names, and an unmerged list hides the biggest relationships of the year. If the notes can't settle whether two names are the same person, make your best call and list it at the hand-over.
 
 Then follow `references/synthesis-guide.md` to find the patterns that only show up across months. This step is the point of the whole exercise, so take your time over it.
 
@@ -73,8 +87,9 @@ Choose on purpose. A picture earns a frame by belonging to that section, never b
 1. Run `pictures.py build` again if step 3 added pictures from the export, then read `pictures-found/catalog.md`. Don't open any images yet.
 2. For each section, note the dates of its quotes and the projects, people and things it names. Shortlist two or three pictures made in the same weeks, or whose prompt names the same thing. The room's frame gets the shortlist for the deepest pattern.
 3. Now look at the shortlisted pictures only, and pick the one that fits best. Use each picture once. If nothing on a shortlist belongs, leave that frame empty.
-4. Caption every chosen picture with the link between them, in `data-caption` and `data-date` on the section's opening tag: the date it was made and their own words from that week, like `data-caption="Made the week you wrote &quot;IT WOKE UP WITHOUT ME&quot;" data-date="17 March"`.
-5. If frames are still empty and an image tool is connected, offer to make pictures for them: portrait shape, a photograph or a painting with no words in it, drawn from what that section says. Ask before using it, since it may cost them credits.
+4. If they chose "Show me first", show them the pictures you chose before saving anything, one line each: the section, the picture, and why it belongs, and let them swap or drop any. Otherwise carry straight on: you'll list your choices at the hand-over.
+5. Caption every chosen picture with the link between them, in `data-caption` and `data-date` on the section's opening tag: the date it was made and their own words from that week, like `data-caption="Made the week you wrote &quot;IT WOKE UP WITHOUT ME&quot;" data-date="17 March"`.
+6. Never make new pictures during the run, since that can cost credits. If frames are left empty and an image tool is connected, mention at the hand-over that you can make pictures for them: portrait shape, a photograph or a painting with no words in it, drawn from what that section says.
 
 Any frame still empty gets a painting, made from that section's month and the hour they were usually typing: a winter night for quotes typed at 2am in January, a June dawn for an early-morning pattern. It's captioned to say so. For this to work, every section needs its `data-month`, and the year's numbers block in the template needs `busiest` and `hours` from `stats.json`.
 
@@ -82,4 +97,4 @@ Open the page for them locally.
 
 ## 8. Hand it over
 
-Say what was read (sources, message counts, months) and what wasn't, in two or three lines. Point them to the page. Remind them that the page and the `raw/` folder contain their private messages. Never offer to publish either one.
+Say what was read (sources, message counts, months) and what wasn't, in two or three lines. Point them to the page. Then list the pictures you chose, one line each (section, picture, why it fits), and say they can swap or drop any by asking. Add any name merges you weren't sure of, and the offer to make pictures for empty frames if that applies. Remind them that the page and the `raw/` folder contain their private messages. Never offer to publish either one.

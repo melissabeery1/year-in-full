@@ -202,7 +202,7 @@ def chatgpt_picture_info(data):
 
 
 def copy_pictures(paths, dest, info):
-    """Copy every picture inside the exports into dest, and record what we know about each in catalog.json."""
+    """Copy the pictures the AI made in chat into dest, with their date, chat and prompt in catalog.json. Uploaded photos are skipped."""
     os.makedirs(dest, exist_ok=True)
     cat_path = os.path.join(dest, 'catalog.json')
     cat = json.load(open(cat_path)) if os.path.exists(cat_path) else {}
@@ -220,7 +220,11 @@ def copy_pictures(paths, dest, info):
                     dst.write(src.read())
                 n += 1
                 meta = next((v for k, v in info.items() if base.startswith(k)), None)
-                cat[base] = meta or {'from': 'export'}
+                if not meta or meta.get('kind') != 'made':
+                    os.remove(os.path.join(dest, base))   # only pictures the AI made in chat, never photos they uploaded
+                    n -= 1
+                    continue
+                cat[base] = meta
     with open(cat_path, 'w') as f:
         json.dump(cat, f, indent=1)
     return n
@@ -290,7 +294,7 @@ def main():
     est = round((chars / 4 + files * 12_000) * 1.25 / 100_000) / 10
     print(f'Reading it all will take roughly {est} million tokens across {files} reads, plus the final comparison.')
     n = copy_pictures(a.exports, os.path.join(out, 'pictures-found'), pic_info)
-    print(f'{n} pictures found in the export, copied to {out}/pictures-found.' if n else 'No pictures inside the export.')
+    print(f'{n} pictures the AI made in your chats, copied to {out}/pictures-found.' if n else 'No AI-made pictures inside the export.')
 
 
 if __name__ == '__main__':

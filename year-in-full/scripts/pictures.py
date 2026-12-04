@@ -6,8 +6,8 @@ gets a picture chosen on purpose (by date and by what it shows), not just the ne
   python3 pictures.py add <folder> <file> [--date YYYY-MM-DD] [--prompt "what they typed"] [--source Runway]
       Record a picture you downloaded from an image account, with its date and prompt.
   python3 pictures.py build <folder>
-      Date every picture in the folder (from the catalog, the photo's own EXIF date, or the file),
-      turn iPhone .heic photos into .jpg on a Mac, and write catalog.md grouped by month.
+      Date every picture in the folder (from the catalog, the picture's own date, or the file)
+      and write catalog.md grouped by month.
 
 Everything stays on this computer.
 """
