@@ -58,7 +58,7 @@ Open Claude Code and say something like:
 
 > Read my year in full. My export is [drag your export file into the chat here].
 
-It asks everything up front in one go (where your export is, which year, your plan, and whether to choose your pictures for you or show you first), then runs without stopping. It gathers the pictures you made with AI, pulls out your words, tells you roughly how many tokens the read will take, starts one reader per month, waits for them all, then builds `year-in-full.html` in a working folder, chooses a picture for every frame, and opens it.
+It asks three things up front in one go: which year, your plan, and whether to choose your pictures for you or show you first. If you didn't drag in your export, it asks for that too. Then it runs without stopping. It gathers the pictures you made with AI, pulls out your words, tells you roughly how many tokens the read will take, starts one reader per month, waits for them all, then builds `year-in-full.html` in a working folder, chooses a picture for every frame, and opens it.
 
 ## What it costs
 
