@@ -23,6 +23,8 @@ Ask exactly these, in this order, with these options, so every reader gets the s
 
 Read their export only. Don't offer Claude Code history in this message: it's a much bigger read, mostly working sessions. Include it only if they ask for it themselves.
 
+**Finding the export without looking around.** If they named the file, use that file. If they named only a folder, look in it for export names and nothing else: `conversations*.zip` or `data-*.zip` from Claude, a ChatGPT export zip (a long string of letters and numbers then a date), or a `conversations.json`. Don't list the folder, open any other file, or mention anything else that's in it, not even to say the export was the only one there. If nothing matches, or more than one does, ask for the file's name in the opening message.
+
 If they reply "just go", or skip any question, use the recommended options: the current year, choose the pictures for them, carry on. From here on, make the calls yourself and save anything worth a second look for the hand-over.
 
 ## 1. Gather the pictures they already have
