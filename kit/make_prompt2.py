@@ -37,7 +37,7 @@ THE PAGE
 Fill in the template below to make one HTML file called year-in-full.html.
 - Copy the template exactly: every line of the style block and both scripts, the fonts, the colours and the class names. Change only what each FILL comment asks for, then delete the FILL comments.
 - Repeat the example blocks as many times as you need, and delete the examples you don't use. If a section has nothing true to say, like the practical things block, delete it.
-- Leave room-stone.webp, room-sky.mp4, room-sky.jpg, frame.jpg and the pictures folder names exactly as they are. Don't add any other links or scripts.
+- Leave room-stone.webp, room-sky.mp4, room-sky.jpg, frame.jpg and the pictures and fonts folder names exactly as they are. Don't add any other links, scripts or web fonts: the page must work with no internet connection.
 - Repeat the example blocks only as many times as the notes support. A short year can have fewer patterns than the template suggests, so don't pad it.
 - Show me the page if you can, then give me year-in-full.html to download.
 
@@ -51,7 +51,7 @@ The room has a frame for one picture, and it opens large with a quote underneath
 - Any frame still empty gets a painting made from that section's month and the hour I usually typed. For that, add data-month="YYYY-MM" to every section (the month most of its quotes come from), and fill the year's numbers block with my busiest month and my hour for each month from the top of notes.md.
 - Fill the quote under the room's picture with my own words from the notes that go best with it, and its date.
 
-When it's done, remind me to save year-in-full.html, frame.jpg and the pictures folder in my Year in Full kit folder, next to room-stone.webp and the two room-sky files, and to open the page from there. The clouds move behind the arches, and the pictures sit in their frames.
+When it's done, remind me to save year-in-full.html, frame.jpg and the pictures folder in my Year in Full kit folder, next to room-stone.webp, the two room-sky files and the fonts folder, and to open the page from there. The clouds move behind the arches, and the pictures sit in their frames.
 
 THE TEMPLATE
 

@@ -76,7 +76,7 @@ Then follow `references/synthesis-guide.md` to find the patterns that only show 
 
 ## 6. Build the private page
 
-Copy `assets/page-template.html` into the working folder as `year-in-full.html`, along with `assets/room-stone.webp`, `assets/room-sky.mp4` and `assets/room-sky.jpg`. Those three are the room on the first screen: a stone colonnade with clouds drifting past the arches, and a frame on the floor. Fill in every section marked `<!-- FILL -->`. Keep the person's quotes verbatim, typos included. The numbers at the top of What you made come from `stats.json`, which `extract.py` wrote in step 3; count the things made from the list you build.
+Copy `assets/page-template.html` into the working folder as `year-in-full.html`, along with `assets/room-stone.webp`, `assets/room-sky.mp4`, `assets/room-sky.jpg` and the `assets/fonts` folder. The fonts are bundled so the page never connects to the internet. The other three are the room on the first screen: a stone colonnade with clouds drifting past the arches, and a frame on the floor. Fill in every section marked `<!-- FILL -->`. Keep the person's quotes verbatim, typos included. The numbers at the top of What you made come from `stats.json`, which `extract.py` wrote in step 3; count the things made from the list you build.
 
 The title has to celebrate their year (see the synthesis guide). It's written across the floor of the room.
 

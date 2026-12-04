@@ -1,5 +1,13 @@
 # Year in Full
 
+**Your year with AI, read in full. Private by design: it runs on your computer, and your page never leaves it.**
+
+- Your page is a file on your computer. It's never uploaded, published or shared, there's no link to it, and it works with your Wi-Fi off.
+- Nothing comes to me. No sign-up, no tracking, no analytics.
+- Claude reads your messages to write the page, the same as any chat with Claude. Nothing else does.
+- It opens only the export file you hand it, never searches your folders, and only uses pictures an AI made for you.
+- Your working folder holds your raw messages. Keep it or delete it, it's yours.
+
 A Claude Code skill that reads your whole year of AI conversations, every message you typed, one month at a time, then lays the months side by side and builds you a private page of what only shows up across the year. Every point comes with your own words and a date.
 
 <img src="docs/melissa.png" alt="Melissa Beery" width="132" align="left">
@@ -21,7 +29,7 @@ The `kit` folder does the same reading inside the AI you already use, with two p
 1. Download your export (see below).
 2. In ChatGPT or Claude, start a new chat, upload the export (Claude or ChatGPT), and paste `kit/1-read-my-year.md`. It sorts your year into months with code, then reads one month each time you say "next" and saves notes.md. In Claude, turn on code execution and file creation in Settings first.
 3. Start another chat. If you made pictures with AI this year, upload your favourites first, with the date at the start of each file name, like `2026-03-17 board.jpg`. Only pictures an AI made, no personal photos. Then upload notes.md and paste `kit/2-build-my-page.md`. It lays the months side by side, builds year-in-full.html, and picks a picture for every frame by matching its date and subject to each section.
-4. Save year-in-full.html, frame.jpg and the pictures folder in the `kit` folder, next to room-stone.webp, room-sky.mp4 and room-sky.jpg, and open the page. Clouds drift past the arches, your picture stands in the room's frame, and every section has a framed picture beside it. Tap one to open it large.
+4. Save year-in-full.html, frame.jpg and the pictures folder in the `kit` folder, next to room-stone.webp, room-sky.mp4, room-sky.jpg and the fonts folder, and open the page. Clouds drift past the arches, your picture stands in the room's frame, and every section has a framed picture beside it. Tap one to open it large.
 
 No pictures is fine. Any empty frame gets a painting made from that section's month and the hour you usually typed: a winter night for words you wrote at 2am in January.
 
@@ -82,5 +90,5 @@ The skill extracts only the messages you typed and scrubs anything that looks li
 - `scripts/pictures.py`: dates every picture you have and keeps a catalog by month, so each frame gets one chosen on purpose
 - `references/month-read-brief.md`: what each month's reader looks for
 - `references/synthesis-guide.md`: how the months get compared, and the standard a pattern has to meet
-- `assets/`: the private page template and its room (the stone colonnade, the cloud film and its still)
+- `assets/`: the private page template, its room (the stone colonnade, the cloud film and its still) and its fonts, bundled so the page works offline
 - `kit/`: the two prompts, the page template, and the room (the stone colonnade, the cloud film and its still), for any AI
