@@ -39,6 +39,7 @@ Look across the notes for:
 
 ## What to write
 
+- **The title:** 2 to 4 words that celebrate the year, taken from something they made, loved or said with joy. Never a put-down, never one of their self-deprecating lines, and never a line where they made themselves small, even if they wrote it. Read it out loud first: no double meanings and no innuendo.
 - **The year underneath:** 8 to 12 dated moments.
 - **What you made:** every month that had work in it, with each thing they made named in a few words (what it was, who it was for) and the line where they were happiest about it, verbatim and dated. Take it from section 1 of every notes file and leave nothing out because it seems small. This is the record of the work, and the patterns don't replace it: someone who built a hundred things should see all of them.
 - **The short version:** one line per pattern.
@@ -46,6 +47,7 @@ Look across the notes for:
 - **What changed:** 4 to 6 dated shifts.
 - **Lines of the year:** 8 to 12 of their own lines, verbatim.
 - **The year in three sentences,** built only from what the patterns showed.
+- **The picture's quote:** one line of their own, with its date, to sit under the picture in the frame.
 - **Practical things the reads caught,** if any: passwords or keys pasted into chats, facts that don't match across months.
 
 ## Writing rules for the page

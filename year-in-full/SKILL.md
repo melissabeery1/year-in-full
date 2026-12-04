@@ -43,8 +43,22 @@ Then follow `references/synthesis-guide.md` to find the patterns that only show 
 
 ## 5. Build the private page
 
-Copy `assets/page-template.html` into the working folder as `year-in-full.html`, and fill in every section marked `<!-- FILL -->`. Keep the person's quotes verbatim, typos included. Open it for them locally.
+Copy `assets/page-template.html` into the working folder as `year-in-full.html`, along with `assets/room-stone.webp`, `assets/room-sky.mp4` and `assets/room-sky.jpg`. Those three are the room on the first screen: a stone colonnade with clouds drifting past the arches, and a frame on the floor. Fill in every section marked `<!-- FILL -->`. Keep the person's quotes verbatim, typos included.
 
-## 6. Hand it over
+The title has to celebrate their year (see the synthesis guide). It's written across the floor of the room.
+
+## 6. Choose the picture for the frame
+
+The frame in the room holds one picture, saved as `frame.jpg` in the working folder. Tapping it opens it large with a quote underneath, which you fill in the template's dialog: their own words that go best with the picture, and the date.
+
+- If the export has their own images (ChatGPT exports include the pictures they uploaded and made), pick the one that best fits the deepest pattern and copy it in as `frame.jpg`.
+- If an image tool is connected in this session, offer to make one from the deepest pattern: a portrait-shaped photograph or painting with no words in it. Ask before using it, since it may cost them credits.
+- Otherwise, ask them for one picture from their year and copy it in.
+
+With no `frame.jpg`, the frame shows an empty mat that says where the picture goes, so the page still works.
+
+Open the page for them locally.
+
+## 7. Hand it over
 
 Say what was read (sources, message counts, months) and what wasn't, in two or three lines. Point them to the page. Remind them that the page and the `raw/` folder contain their private messages. Never offer to publish either one.
