@@ -402,8 +402,8 @@ secs.forEach(el=>io.observe(el));})();
 (()=>{const sel='p,h1,h2,h3,h4,li,.short div,.lines div,.tl div';
 document.querySelectorAll(sel).forEach(el=>{
   const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
-  nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(/(\w)-(\w)/g,'$1‑$2').replace(/(\w)\/(\w)/g,'$1⁠/⁠$2').replace(/([.!?]["”’)]?\s+|^\s*)([^\s]+) (?=\S)/g,(m,a,b)=>a+b+' ')});
-  for(let k=nodes.length-1;k>=0;k--){const v=nodes[k].nodeValue;if(/\S\s+\S+\s*$/.test(v)){nodes[k].nodeValue=v.replace(/\s+(\S+)\s*$/,' $1');break}if(v.trim())break}
+  nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(/(\w)-(\w)/g,'$1\u2011$2').replace(/(\w)\/(\w)/g,'$1\u2060/\u2060$2').replace(/([.!?]["\u201d\u2019)]?\s+|^\s*)([^\s]+) (?=\S)/g,(m,a,b)=>a+b+'\u00a0')});
+  for(let k=nodes.length-1;k>=0;k--){const v=nodes[k].nodeValue;if(/\S\s+\S+\s*$/.test(v)){nodes[k].nodeValue=v.replace(/\s+(\S{1,10})\s*$/,'\u00a0$1');break}if(v.trim())break}
 });})();
 </script>
 <script>
