@@ -10,7 +10,7 @@ No export, nothing downloaded or uploaded. Your AI looks through the chats it al
 
 ---
 
-I'd like a quick, private year in review, from the chats you can already see in my history. It's for my eyes only. Don't ask me for an export. Use your tools for looking up and listing my past chats.
+I'd like a quick, private year in review, from the chats you can already see in my history. It's for my eyes only. Don't ask me for an export. Use only your tools for looking up and listing my past chats with you. Never search connected email, calendars, documents, drives or any other service to add to this, even if you can.
 
 The year to read: 2026
 
@@ -21,7 +21,7 @@ STEP 1. Go through my year one month at a time, January to December (or to this 
 For each month:
 - List my chats from that month by date, paging back until you've reached the start of the month, so none are missed. Don't stop at the first page of results.
 - Chat lists usually show summaries. To find my own words, search for the month's main projects, people and feelings, at least five searches a month, and use what those searches show of my messages.
-- Keep a count for the month: chats found, the dates I chatted, and the hour of day most of them show (in my local time).
+- Keep a count for the month: chats found, the dates I chatted, and the one hour of day most of them show (in my local time; if hours tie, the earlier one).
 - Write short notes for the month with these sections, about 300 to 500 words:
   1. What I made. Every project by name, including the small ones, and the line where I was happiest about it.
   2. Asides: why I wanted things, worries, wants, the people in my life, how I was feeling. Mark anything about health, money, work disputes, immigration or private relationships as PRIVATE.
@@ -44,7 +44,7 @@ STEP 2. When every month is done
 
 Before you write the file, check every line in quotation marks against what your tools returned. If you can't find those exact words, take the quotation marks off and add "(summary)".
 
-At the top of the notes, write the year in numbers, counted from the chat dates you found: chats found, days I showed up (days with at least one chat), my longest run of days in a row, my busiest month, and for each month the hour of day most chats show. Then add one line: "Source: Year in Brief, a quick read of the chats my AI could find."
+At the top of the notes, write the year in numbers, counted from the chat dates you found: chats found, days I showed up (days with at least one chat), my longest run of days in a row, my busiest month, and for each month one hour of day, written as a number from 0 to 23. Then add one line: "Source: Year in Brief, a quick read of the chats my AI could find."
 
 Give me all of it as one file called notes.md to download, the whole year in one file, with no second copy. If you can't make files, put it in one block I can copy.
 

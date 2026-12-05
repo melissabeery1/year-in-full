@@ -167,7 +167,10 @@ def main():
     r = sp.add_parser('reset')
     r.add_argument('folder')
     x = ap.parse_args()
+    os.umask(0o077)                                 # pictures and catalogs are readable by this user only
     folder = check_folder(os.path.expanduser(x.folder))
+    os.makedirs(os.path.dirname(folder), exist_ok=True)
+    os.chmod(os.path.dirname(folder), 0o700)
     if x.cmd == 'reset':
         return reset(folder)
     os.makedirs(folder, exist_ok=True)

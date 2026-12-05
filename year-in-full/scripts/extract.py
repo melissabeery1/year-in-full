@@ -312,8 +312,10 @@ def main():
     ap.add_argument('--fresh', action='store_true', help='start fresh: move every earlier month note aside')
     ap.add_argument('--no-pictures', action='store_true', help="don't copy any pictures out of the export")
     a = ap.parse_args()
+    os.umask(0o077)                                 # everything written here is readable by this user only
     out = os.path.expanduser(a.out)
     os.makedirs(out, exist_ok=True)
+    os.chmod(out, 0o700)                            # and so is the working folder, on a shared computer too
     seen, by, every = set(), collections.defaultdict(list), []
     loaded = [load_json_from(os.path.expanduser(p)) for p in a.exports]
     sources = [from_export(d) for d in loaded]

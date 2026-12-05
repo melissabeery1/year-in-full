@@ -16,7 +16,7 @@ WHERE TO LOOK
 How I describe myself against what I actually did. What I keep circling without naming it. What I build for other people and haven't built for myself. Relationships across the year. The rule I repeat most, and what it protects. Questions I asked over and over in different words. Inner shifts, with both ends dated. What sat underneath the work: a job ending, a move, a loss, an anniversary.
 
 IF THE NOTES COME FROM YEAR IN BRIEF
-If notes.md says "Source: Year in Brief", it's a quick read of the chats my AI could find, not every message. Then: change "Your year, read in full" at the top of the page to "Your year, in brief". Change "This was read in full: every message, one month at a time, then laid side by side." to "This is a quick read of the chats your AI could find, month by month, then laid side by side." In the numbers, replace "Words you typed" with "Chats it found". Anything marked (summary) is not my exact words: never put it in quotation marks. Fewer patterns is fine, and every one still needs quotes from at least two months.
+If notes.md says "Source: Year in Brief", it's a quick read of the chats my AI could find, not every message. Then: change "Your year, read in full" at the top of the page to "Your year, in brief". Change "This was read in full: every message, one month at a time, then laid side by side." to "This is a quick read of the chats your AI could find, month by month, then laid side by side." In the numbers, replace "Words you typed" with "Chats it found". Anything marked (summary) is not my exact words: never put it in quotation marks. If a month has no line in my own words, leave out its happiest-line block. Fewer patterns is fine, and every one still needs quotes from at least two months.
 
 KEEP THE WORK
 List everything I made, month by month, with the line where I was happiest about it. Leave nothing out because it seems small. Put the year's numbers from the top of notes.md at the head of that section, and count the things I made from the list.
@@ -255,7 +255,7 @@ footer{padding:32px var(--pad) 52px;border-top:1px solid var(--line);display:fle
 @media (min-width:821px) and (max-width:1200px){.has-fr{--fw:clamp(220px,28vw,320px)}.tl,.made,.shift,.short,.lines,.pat .body,.grid2{grid-template-columns:1fr}.tl{grid-template-columns:1fr 1fr}}
 @media (max-width:820px){.stats b{font-size:clamp(44px,13vw,72px)}.has-fr{grid-template-columns:1fr}.fr{position:static;order:-1;margin-bottom:8px}.fr img{aspect-ratio:3/2}.made,.grid2,.short,.pat .body,.lines,.shift,.tl{grid-template-columns:1fr}}
 </style>
-<script type="application/json" id="yif-year"><!-- FILL: from stats.json (or the counts in notes.md), like {"busiest":"2026-03","hours":{"2026-01":23,"2026-02":9}} --></script>
+<script type="application/json" id="yif-year"><!-- FILL: busiest is busiest_month_key and hours is peak_hour_by_month from stats.json (in the prompt kit, the counts at the top of notes.md), like {"busiest":"2026-03","hours":{"2026-01":23,"2026-02":9}} --></script>
 <script>
 /* Painted stand-ins. Any frame without a picture gets a small landscape painted from the room's palette, different for every frame. */
 window.YIF={tones:{
@@ -360,7 +360,7 @@ window.YIF_EMPTY=YIF.year.busiest?YIF.paint(0,'rose',YIF.year.busiest,(YIF.year.
     <div><b><!-- FILL: days active --></b><span class="lab">Days you showed up</span></div>
     <div><b><!-- FILL: longest run --></b><span class="lab">Longest run, in days</span></div>
   </div>
-  <p class="made-intro"><!-- FILL: two or three sentences on the year's body of work, in plain counts (films, apps, essays, people they built for). --> Everything they made this year in plain counts: the films, the apps, the essays, the people they built things for. Under each month is the line where they were happiest about it.</p>
+  <p class="made-intro"><!-- FILL: two or three sentences to them, as "you", on the year's body of work in plain counts (films, apps, essays, the people they built for), ending with: Under each month is the line where you were happiest about it. --></p>
   <div class="made">
     <!-- FILL: one block per month that had work in it, every project named, and the line where they were happiest about it -->
     <div><b>Month</b><ul><li><em>Thing they made</em>, what it was in a few words.</li><li><em>Thing they made</em>, who it was for.</li><li><em>Thing they made</em>, how it went.</li></ul><p class="joy"><span class="q">"Their happiest line about it"</span><span class="d">Day and month</span></p></div>
@@ -397,7 +397,7 @@ window.YIF_EMPTY=YIF.year.busiest?YIF.paint(0,'rose',YIF.year.busiest,(YIF.year.
 <section>
   <div class="sec-head"><h2>What changed in you</h2><span class="lab">Inner shifts, dated</span></div>
   <div class="shift">
-    <!-- FILL: 3 or 6 of these. If you have 4, change the class above to "shift c2" -->
+    <!-- FILL: 4 to 6 of these. They sit two to a row. -->
     <div><h4>From this to that</h4><p>"Their words" (date) to "their words" (date).</p></div>
     <div><h4>From this to that</h4><p>"Their words" (date) to "their words" (date).</p></div>
     <div><h4>From this to that</h4><p>"Their words" (date) to "their words" (date).</p></div>
@@ -414,7 +414,7 @@ window.YIF_EMPTY=YIF.year.busiest?YIF.paint(0,'rose',YIF.year.busiest,(YIF.year.
 </section>
 
 <section class="closing">
-  <div class="sec-head" style="margin-bottom:24px"><span class="lab">The year, in three sentences</span><span class="lab">The year</span></div>
+  <div class="sec-head" style="margin-bottom:24px"><span class="lab">The year, in three sentences</span><span class="lab">Built from the patterns</span></div>
   <p class="big">Three sentences, built only from what the patterns showed, about what this year was for them.<!-- FILL --></p>
   <div class="grid2">
     <div><p class="lab" style="margin-bottom:12px">If you carry one thing forward</p><p><!-- FILL: one thing, in their own terms --></p></div>
@@ -459,8 +459,8 @@ secs.forEach(el=>io.observe(el));})();
 (()=>{const sel='p,h1,h2,h3,h4,li,.short div,.lines div,.tl div';
 document.querySelectorAll(sel).forEach(el=>{
   const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
-  nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(/(\w)-(\w)/g,'$1\u2011$2').replace(/(\w)\/(\w)/g,'$1\u2060/\u2060$2').replace(/([.!?]["\u201d\u2019)]?\s+|^\s*)([^\s]+) (?=\S)/g,(m,a,b)=>a+b+'\u00a0')});
-  for(let k=nodes.length-1;k>=0;k--){const v=nodes[k].nodeValue;if(/\S\s+\S+\s*$/.test(v)){nodes[k].nodeValue=v.replace(/\s+(\S{1,10})\s*$/,'\u00a0$1');break}if(v.trim())break}
+  nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(/(\w)-(\w)/g,'$1\u2011$2').replace(/(\w)\/(\w)/g,'$1\u2060/\u2060$2').replace(/([.!?]["\u201d\u2019)]?\s+|^\s*)([^\s,;:.!?][^\s]*) (?=\S)/g,(m,a,b)=>a+b+'\u00a0')});
+  for(let k=nodes.length-1;k>=0;k--){const v=nodes[k].nodeValue;if(/\S\s+\S+\s*$/.test(v)){nodes[k].nodeValue=v.replace(/(\S+)\s+(\S+)\s*$/,(m,a,b)=>(innerWidth<600?(b.length<=10||a.length+b.length<=20):b.length<=18)?a+'\u00a0'+b:m);break}if(v.trim())break}
 });})();
 </script>
 <script>

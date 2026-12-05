@@ -83,7 +83,7 @@ Where your words go step by step, what it never opens, how to delete everything 
 
 ### Year in Brief: quick, and no export at all
 
-Your AI looks through the chats it already keeps, month by month, and takes notes in your own words. Nothing is downloaded or uploaded, and nothing goes to anyone new. It skims, the way recaps do, but it skims every month and only quotes words it can actually see. It works best in Claude with searching past chats turned on, and takes three or four "next"s. Chats inside Claude Projects aren't included. ChatGPT works from its memory of your chats, which is thinner and rarely has your exact words.
+Your AI looks through the chats it already keeps, month by month, and takes notes in your own words. Nothing is downloaded or uploaded, and nothing goes to anyone new. It skims, the way recaps do, but it skims every month and only quotes words it can actually see. It works best in Claude with searching past chats turned on. A year takes about ten minutes to read, over three or four "next"s, and about ten more to build the page. Chats inside Claude Projects aren't included. ChatGPT works from its memory of your chats, which is thinner and rarely has your exact words.
 
 1. Start a new chat outside any project, and paste `kit/year-in-brief.md`. It goes through your year and gives you notes.md.
 2. Start another chat, upload notes.md (and any pictures, as in step 3 below), and paste `kit/2-build-my-page.md`. Your page says "in brief" at the top, so you always know which read it was.

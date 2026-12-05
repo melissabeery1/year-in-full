@@ -29,8 +29,9 @@ Year in Full is a tool you run yourself. I don't run a server for it, and nothin
 
 1. **Nothing is downloaded or uploaded.** Your AI reads the chats it already keeps, under its company's usual policies: [Claude](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data), [ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt).
 2. **No one new gets anything.** There's no export file, and no working folder of raw messages on your computer.
-3. **There's no scrub on your computer,** because nothing passes through it. The prompt tells the AI never to copy a password, key or card number into the notes.
-4. **You download notes.md and the page,** and they live on your computer from then on.
+3. **Only your chat history.** The prompt tells the AI to look only through your past chats with it, and never through connected email, calendars, documents, drives or any other service.
+4. **There's no scrub on your computer,** because nothing passes through it. The prompt tells the AI never to copy a password, key or card number into the notes.
+5. **You download notes.md and the page,** and they live on your computer from then on.
 
 ## What it opens, and what it never opens
 
@@ -54,7 +55,7 @@ Everything is in one working folder in your home folder, `year-in-full-<year>`:
 - `pictures-found/`: the pictures it gathered
 - `older-run-...`: anything set aside from an earlier run
 
-It sits outside Desktop and Documents, which iCloud can sync. Other backup or sync apps may still copy it, depending on how you've set them up. To delete it, move the folder to the Trash (in Finder, Go > Home). That doesn't change what Anthropic or OpenAI already keep of your chats: delete chats in their apps, under their policies.
+Only your user account on the computer can open it, so other people who use the same computer can't. It sits outside Desktop and Documents, which iCloud can sync. Other backup or sync apps may still copy it, depending on how you've set them up. To delete it, move the folder to the Trash (in Finder, Go > Home). That doesn't change what Anthropic or OpenAI already keep of your chats: delete chats in their apps, under their policies.
 
 ## What the scrub can and can't do
 

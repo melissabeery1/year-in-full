@@ -107,6 +107,12 @@ class ExtractTest(unittest.TestCase):
         self.assertIn('[removed]', raw)
         self.assertIn('[card number removed]', raw)
 
+    def test_working_folder_is_this_user_only(self):
+        self.extract()
+        self.assertEqual(os.stat(self.out).st_mode & 0o777, 0o700)
+        for f in os.listdir(os.path.join(self.out, 'raw')):
+            self.assertEqual(os.stat(os.path.join(self.out, 'raw', f)).st_mode & 0o077, 0)   # nobody else can read a month
+
     def test_repeats_kept_and_duplicates_dropped(self):
         twice = shutil.copy(self.export, os.path.join(self.tmp, 'same-export-again.zip'))
         run(EXTRACT, '--out', self.out, '--year', '2026', self.export, twice)
@@ -180,6 +186,7 @@ class PicturesTest(unittest.TestCase):
         write(os.path.join(os.path.dirname(self.found), 'frame.jpg'), JPEG)
         run(PICTURES, 'reset', self.found)
         self.assertEqual(os.listdir(self.found), [])
+        self.assertEqual(os.stat(os.path.dirname(self.found)).st_mode & 0o777, 0o700)
         self.assertFalse(os.path.exists(os.path.join(os.path.dirname(self.found), 'frame.jpg')))
         write(os.path.join(self.found, 'new.jpg'), JPEG)
         run(PICTURES, 'add', self.found, 'new.jpg', '--date', '2026-03-17', '--prompt', 'a board, api key = AbC123xyz', '--source', 'Runway')
@@ -217,6 +224,17 @@ class PageAndRepoTest(unittest.TestCase):
                 self.assertNotEqual(run(check, os.path.join(tmp, 'bad.html'), ok=False).returncode, 0, bad)
             write(os.path.join(tmp, 'nocsp.html'), re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', '', good))
             self.assertNotEqual(run(check, os.path.join(tmp, 'nocsp.html'), ok=False).returncode, 0)
+            sneaky = [good.replace('/* Painted stand-ins.', 'fetch("https://example.com");/* Painted stand-ins.', 1),   # same count, changed code
+                      good.replace("this.onerror=null;this.src=window.YIF_EMPTY", "this.onerror=null;fetch('https://example.com')", 1),
+                      re.sub(r'(<script type="application/json" id="yif-year">).*?(</script>)', r'\1["x"]\2', good, flags=re.S),
+                      re.sub(r'(<script type="application/json" id="yif-year">).*?(</script>)', r'\1{"busiest": "2026-03", "note": "</p><b>hi"}\2', good, flags=re.S)]
+            for i, page in enumerate(sneaky):
+                self.assertNotEqual(page, good)
+                write(os.path.join(tmp, 'sneaky.html'), page)
+                self.assertNotEqual(run(check, os.path.join(tmp, 'sneaky.html'), ok=False).returncode, 0, i)
+            filled = re.sub(r'(<script type="application/json" id="yif-year">).*?(</script>)', r'\1{"busiest": "2026-03", "hours": {"2026-01": 23}}\2', good, flags=re.S)
+            write(os.path.join(tmp, 'filled.html'), filled)
+            self.assertEqual(run(check, os.path.join(tmp, 'filled.html'), ok=False).returncode, 0)
         finally:
             shutil.rmtree(tmp)
 
