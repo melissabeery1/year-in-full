@@ -8,15 +8,22 @@ gets a picture chosen on purpose (by date and by what it shows), not just the ne
   python3 pictures.py build <folder>
       Date every picture in the folder (from the catalog, the picture's own date, or the file)
       and write catalog.md grouped by month.
+  python3 pictures.py reset <folder>
+      Start a run with no pictures: move this folder, the page's pictures folder and frame.jpg
+      from any earlier run into older-run-<time>, so nothing gathered before is reused.
 
 Only works on a folder called pictures-found inside a year-in-full-<year> working folder,
 so it can never be pointed at Downloads, Desktop or a photo library. Nothing is sent anywhere.
 """
-import argparse, json, os, re, struct, subprocess, sys
+import argparse, importlib.util, json, os, re, shutil, struct, subprocess, sys
 from collections import defaultdict
 from datetime import datetime
 
 IMG = re.compile(r'\.(png|jpe?g|webp|gif|heic)$', re.I)
+_spec = importlib.util.spec_from_file_location('yif_extract', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extract.py'))
+_extract = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_extract)
+scrub = _extract.scrub                     # the same key, password and card scrub the messages get
 
 
 def load(folder):
@@ -87,6 +94,19 @@ def check_folder(folder):
     return folder
 
 
+def reset(folder):
+    """Move anything a previous run gathered or chose out of the way, so this run starts with no pictures."""
+    work = os.path.dirname(folder)
+    old = [p for p in (folder, os.path.join(work, 'pictures'), os.path.join(work, 'frame.jpg')) if os.path.exists(p)]
+    if old:
+        aside = os.path.join(work, 'older-run-' + datetime.now().strftime('%Y%m%d-%H%M%S'))
+        os.makedirs(aside, exist_ok=True)
+        for p in old:
+            shutil.move(p, os.path.join(aside, os.path.basename(p)))
+        print(f'Moved pictures from an earlier run to {aside}. This run starts with none.')
+    os.makedirs(folder, exist_ok=True)
+
+
 def build(folder):
     cat = load(folder)
     for f in sorted(os.listdir(folder)):
@@ -124,9 +144,9 @@ def build(folder):
             bits = [d + (' (file date, a guess)' if e.get('date_is_guess') else ''), f,
                     ' '.join(x for x in [e.get('kind', ''), 'in ' + e['from'] if e.get('from') else ''] if x)]
             if e.get('chat'):
-                bits.append(f"chat: {e['chat']}")
+                bits.append(f"chat: {scrub(e['chat'])}")
             if e.get('prompt'):
-                bits.append(f"prompt: \"{e['prompt'][:200]}\"")
+                bits.append(f"prompt: \"{scrub(e['prompt'])[:200]}\"")
             lines.append('- ' + ' · '.join(b for b in bits if b))
         lines.append('')
     with open(os.path.join(folder, 'catalog.md'), 'w') as f:
@@ -144,14 +164,18 @@ def main():
     a.add_argument('--date'); a.add_argument('--prompt'); a.add_argument('--source')
     b = sp.add_parser('build')
     b.add_argument('folder')
+    r = sp.add_parser('reset')
+    r.add_argument('folder')
     x = ap.parse_args()
     folder = check_folder(os.path.expanduser(x.folder))
+    if x.cmd == 'reset':
+        return reset(folder)
     os.makedirs(folder, exist_ok=True)
     if x.cmd == 'add':
         cat = load(folder)
         e = cat.setdefault(os.path.basename(x.file), {})
         if x.date: e['date'] = x.date[:10]
-        if x.prompt: e['prompt'] = x.prompt[:300]
+        if x.prompt: e['prompt'] = scrub(x.prompt)[:300]
         if x.source: e['from'] = x.source
         e.setdefault('kind', 'made')
         save(folder, cat)

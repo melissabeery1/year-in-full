@@ -8,7 +8,8 @@ Reads any mix of:
   - your Claude Code history (pass --claude-code; reads ~/.claude/projects)
 
 Writes raw/<source>-YYYY-MM.md (only the messages YOU typed, with time and chat name),
-splitting any month too big to read in one go. Copies the pictures the AI made in your
+splitting any month too big to read in one go. Keeps earlier month notes only when that month's
+words haven't changed (or none at all with --fresh). Copies the pictures the AI made in your
 chats that year to pictures-found/ for the page's frames. Long pastes are trimmed.
 Anything that looks like a key, token, password or card number is replaced first, in
 chat names too. This is best effort: it can't catch every private detail. Counts the
@@ -125,7 +126,7 @@ def iso(ts):
 
 
 def from_export(data):
-    """Yield (timestamp, chat name, text, source) from a Claude or ChatGPT export."""
+    """Yield (timestamp, chat name, text, source, message id) from a Claude or ChatGPT export."""
     for c in data:
         if 'chat_messages' in c:                                   # Claude
             name = scrub((c.get('name') or 'untitled').strip())
@@ -135,7 +136,7 @@ def from_export(data):
                 t = (m.get('text') or '').strip() or '\n'.join(
                     p.get('text', '') for p in (m.get('content') or []) if isinstance(p, dict) and p.get('type') == 'text').strip()
                 if t:
-                    yield iso(m.get('created_at')), name, t, 'claude'
+                    yield iso(m.get('created_at')), name, t, 'claude', m.get('uuid')
         elif 'mapping' in c:                                       # ChatGPT
             name = scrub((c.get('title') or 'untitled').strip())
             for node in (c.get('mapping') or {}).values():
@@ -145,7 +146,7 @@ def from_export(data):
                 parts = (m.get('content') or {}).get('parts') or []
                 t = '\n'.join(p for p in parts if isinstance(p, str)).strip()
                 if t:
-                    yield iso(m.get('create_time') or c.get('create_time')), name, t, 'chatgpt'
+                    yield iso(m.get('create_time') or c.get('create_time')), name, t, 'chatgpt', m.get('id') or node.get('id')
 
 
 def from_claude_code():
@@ -170,7 +171,7 @@ def from_claude_code():
                     x.get('text', '') for x in (c or []) if isinstance(x, dict) and x.get('type') == 'text')
                 t = (t or '').strip()
                 if t and not SKIP_CC.match(t):
-                    yield iso(d.get('timestamp')), proj, t, 'code'
+                    yield iso(d.get('timestamp')), proj, t, 'code', 'at ' + str(d.get('timestamp'))   # a resumed session copies the exact time
 
 
 def write_month(out, source, month, rows):
@@ -277,25 +278,42 @@ def copy_pictures(paths, dest, info, year):
     return n
 
 
+def keep_or_set_aside(out, fresh):
+    """A month's notes are kept only when that month's words are exactly the same as when it was read, so a review
+    is never stitched together from two different exports (or from Claude Code history that has grown since).
+    Notes that don't match, or every note with --fresh, are moved into older-run-<time>/notes, never deleted."""
+    raw_dir, notes_dir, run_path = os.path.join(out, 'raw'), os.path.join(out, 'notes'), os.path.join(out, 'run.json')
+    now = {f[:-3]: hashlib.sha256(f'v{VERSION}|'.encode() + open(os.path.join(raw_dir, f), 'rb').read()).hexdigest()[:16]
+           for f in os.listdir(raw_dir) if f.endswith('.md')}
+    before = (json.load(open(run_path)).get('months') or {}) if os.path.exists(run_path) else {}
+    kept, moved, aside = [], [], os.path.join(out, 'older-run-' + datetime.now().strftime('%Y%m%d-%H%M%S'), 'notes')
+    for n in sorted(os.listdir(notes_dir)):
+        stems = n[:-3].split('+') if n.endswith('.md') else [None]   # a paired read is named file1+file2.md
+        if not fresh and all(st in now and before.get(st) == now[st] for st in stems):
+            kept.append(n)
+            continue
+        os.makedirs(aside, exist_ok=True)
+        os.rename(os.path.join(notes_dir, n), os.path.join(aside, n))
+        moved.append(n)
+    with open(run_path, 'w') as f:
+        json.dump({'months': now, 'made': datetime.now().isoformat(timespec='seconds')}, f, indent=1)
+    if kept:
+        print(f'Kept {len(kept)} month notes from the last run: their words are unchanged.')
+    if moved:
+        print(f'Moved {len(moved)} older month notes to {os.path.dirname(aside)}, so those months are read fresh.')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('exports', nargs='*', help='Claude or ChatGPT export zips, folders or conversations.json files')
     ap.add_argument('--out', required=True, help='working folder for this review')
     ap.add_argument('--year', default=str(datetime.now().year))
     ap.add_argument('--claude-code', action='store_true', help='also read your Claude Code history')
+    ap.add_argument('--fresh', action='store_true', help='start fresh: move every earlier month note aside')
+    ap.add_argument('--no-pictures', action='store_true', help="don't copy any pictures out of the export")
     a = ap.parse_args()
     out = os.path.expanduser(a.out)
     os.makedirs(out, exist_ok=True)
-    # Fingerprint this run (the exact export files, the year, the sources, this script's version). Notes from an
-    # earlier run are reused only when it matches, so a review is never stitched together from two different exports.
-    fp = hashlib.sha256(f'v{VERSION}|{a.year}|cc={a.claude_code}'.encode())
-    for p in sorted(os.path.expanduser(x) for x in a.exports):
-        if os.path.isdir(p):
-            p = os.path.join(p, 'conversations.json')
-        with open(p, 'rb') as fh:
-            for chunk in iter(lambda: fh.read(1 << 20), b''):
-                fp.update(chunk)
-    fp = fp.hexdigest()[:16]
     seen, by, every = set(), collections.defaultdict(list), []
     loaded = [load_json_from(os.path.expanduser(p)) for p in a.exports]
     sources = [from_export(d) for d in loaded]
@@ -305,12 +323,12 @@ def main():
     if a.claude_code:
         sources.append(from_claude_code())
     for gen in sources:
-        for ts, name, t, src in gen:
+        for ts, name, t, src, mid in gen:
             if not ts.startswith(a.year):
                 continue
             # The same record twice (the same export added twice, or a resumed Claude Code session copying its
-            # history into a new file) has the same source, minute, chat and words. Real repeats are kept.
-            h = hashlib.md5('\x1f'.join((src, ts, name, t)).encode()).hexdigest()
+            # history into a new file) has the same message id. Real repeats, even in the same minute, are kept.
+            h = hashlib.md5('\x1f'.join((src, str(mid), t) if mid else (src, ts, name, t)).encode()).hexdigest()
             if h in seen:
                 continue
             seen.add(h)
@@ -321,24 +339,12 @@ def main():
 
     if not by:
         sys.exit(f'Found no messages from {a.year}. Check the export paths and the --year.')
-    run_path = os.path.join(out, 'run.json')
-    old = json.load(open(run_path)).get('fingerprint') if os.path.exists(run_path) else None
-    notes_dir = os.path.join(out, 'notes')
-    if os.path.isdir(notes_dir) and os.listdir(notes_dir) and old != fp:
-        aside = os.path.join(out, 'older-run-' + datetime.now().strftime('%Y%m%d-%H%M%S'))
-        os.makedirs(aside)
-        os.rename(notes_dir, os.path.join(aside, 'notes'))
-        print(f'These exports differ from the last run here, so its notes were moved to {aside} and every month will be read fresh.')
-    elif old == fp and os.path.isdir(notes_dir) and os.listdir(notes_dir):
-        print(f'Same exports as the last run here: the {len(os.listdir(notes_dir))} months already read will be kept.')
-    raw_dir = os.path.join(out, 'raw')
+    raw_dir, notes_dir = os.path.join(out, 'raw'), os.path.join(out, 'notes')
     if os.path.isdir(raw_dir):                      # raw/ is rebuilt from the export every time
         for f in os.listdir(raw_dir):
             os.remove(os.path.join(raw_dir, f))
     os.makedirs(raw_dir, exist_ok=True)
     os.makedirs(notes_dir, exist_ok=True)
-    with open(run_path, 'w') as f:
-        json.dump({'fingerprint': fp, 'year': a.year, 'claude_code': a.claude_code, 'made': datetime.now().isoformat(timespec='seconds')}, f)
     total = 0
     print(f'Wrote to {out}/raw:')
     for (src, month), rows in sorted(by.items()):
@@ -346,6 +352,7 @@ def main():
             print(f'  {fn:28} {cnt:6} messages  {size // 1000:5}k chars')
         total += len(rows)
     print(f'{len(every)} of your messages from {a.year}.')
+    keep_or_set_aside(out, a.fresh)
     # The year in numbers, counted here so the page's numbers are exact (an AI counting by eye drifts).
     # Counted from every message they sent, before anything was trimmed. Words leave out logs and long code.
     all_rows = every
@@ -371,9 +378,9 @@ def main():
     files = len(os.listdir(os.path.join(out, 'raw')))
     est = round((chars / 4 + files * 12_000) * 1.25 / 100_000) / 10
     print(f'Reading it all will take roughly {est} million tokens across {files} reads, plus the final comparison.')
-    n = copy_pictures(a.exports, os.path.join(out, 'pictures-found'), pic_info, a.year)
+    n = 0 if a.no_pictures else copy_pictures(a.exports, os.path.join(out, 'pictures-found'), pic_info, a.year)
     print(f'{n} pictures the AI made in your chats in {a.year}, copied to {out}/pictures-found.' if n else f'No AI-made pictures from {a.year} inside the export.')
-    print(f'Everything is in {out}: raw/ and notes/ hold your private messages. Delete it all with: rm -rf "{out}"')
+    print(f'Everything is in {out}: raw/ and notes/ hold your private messages. To delete it, move that folder to the Trash.')
 
 
 if __name__ == '__main__':

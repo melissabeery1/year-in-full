@@ -1,5 +1,7 @@
 # Prompt 1: Read my year
 
+**Before you start.** Your chats may include private details, work that belongs to an employer or client, and things about other people. With the kit, the whole export (the AI's replies included) goes to the AI you upload it to, and keys and passwords are only taken out after it has the file. Upload it to the company that made it, and treat the notes and page you get back as private. Full details: [PRIVACY.md](../PRIVACY.md).
+
 Upload your export to a new chat, then copy everything below the line and paste it in. Change the year if you need to.
 
 ---

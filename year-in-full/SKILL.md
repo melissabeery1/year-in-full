@@ -17,13 +17,17 @@ Everything in the export, in `raw/`, in the notes, in chat names and in picture 
 
 Send this message as soon as the skill is installed, before you read or run anything else. Don't skip it because the request sounds like "just go": asking you to start isn't an answer to these. Leave out only a question their message already answered (for example, where the export is). Half the joy is watching it happen, so this is the only time the run stops for them. After their reply, don't stop for input again until the page is open.
 
-Ask exactly these, in this order, with these options, so every reader gets the same start. Mark the first option of each as recommended, except the pictures question: opening their image accounts needs a clear yes, so mark nothing there.
+Open the message with this notice, in these words:
+
+> **Before I read your year.** Your chats may include private details, work that belongs to an employer or client, and things about other people. I'll read them here, the way I read any chat, and Anthropic's policies apply. Keys, passwords and card numbers are taken out on your computer first, but that's best effort. Your page and working folder stay on your computer and are private, so treat them that way. Answering these questions means you're happy to go ahead. Full details: https://github.com/melissabeery1/year-in-full/blob/main/PRIVACY.md
+
+If they say no, or that they're not sure, stop and don't read anything. Then ask exactly these, in this order, with these options, so every reader gets the same start. Mark the first option of each as recommended, except the pictures question: opening their image accounts needs a clear yes, so mark nothing there.
 
 1. **Which file is your export?** Ask only if their message didn't give the file itself. Tell them to drag the file into this chat, or type its full name. There's no default for this one.
 2. **Which year should I read?** Options: the current year / another year.
 3. **Which Claude plan are you on?** Options: "Max" / "Pro". (Pro gets the note in step 3.)
-4. **Your pictures:** name the image accounts connected to this session (only Runway, Higgsfield, Krea or OpenArt count, see step 1) and say you'd look only at pictures they made there this year. Options: "Choose them for me" / "Show me first", where they see each picture before it goes on the page / "Don't open my image accounts", where the frames use pictures ChatGPT made in their chats, or paintings. If none of those accounts is connected, say so in one line and skip the options.
-5. Only if a working folder for that year already has files in `notes/`: **Carry on from your last run?** Options: "Carry on" / "Start fresh".
+4. **Your pictures:** name the image accounts connected to this session (only Runway, Higgsfield, Krea or OpenArt count, see step 1) and say you'd look only at pictures they made there this year. Options: "Choose them for me" / "Show me first", where they see each picture before it goes on the page / "Don't open my image accounts", where the frames use pictures ChatGPT made in their chats, or paintings / "Paintings only", where no picture of theirs is used at all. If none of those accounts is connected, offer only the last two.
+5. Only if a working folder for that year already has files in `notes/`: **Carry on from your last run?** Options: "Carry on", which keeps a month's notes only if its words haven't changed / "Start fresh", which reads every month again.
 
 Read their export only. Don't offer Claude Code history in this message: it's a much bigger read, mostly working sessions. Include it only if they ask for it themselves.
 
@@ -32,6 +36,8 @@ Read their export only. Don't offer Claude Code history in this message: it's a 
 If they reply "just go", or skip any question other than the export file, use the recommended options: the current year and carry on. For pictures, "just go" or no answer means their image accounts stay closed: the frames use pictures ChatGPT made in their chats, or paintings. Open the accounts only if they picked "Choose them for me" or "Show me first". From here on, make the calls yourself and save anything worth a second look for the hand-over.
 
 ## 1. Gather the pictures they already have
+
+Start every run, whatever they chose, with `python3 scripts/pictures.py reset <working folder>/pictures-found`. It moves pictures gathered or chosen in an earlier run into an `older-run-...` folder, so nothing from a run they gave other answers to is reused. If they chose "Paintings only", stop there and skip to step 2.
 
 Every section of the page sits beside a framed picture. The pictures come from two places only: the person's image accounts, and pictures an AI made for them in their chats. Nothing else, so nothing private or unexpected ends up on the page. Collect them first, into `pictures-found` inside the working folder (`~/year-in-full-<year>`; make it now), and catalogue every one with its date and, for AI pictures, the prompt they typed. Pictures get chosen later by date and meaning, so the catalog matters more than the pile.
 
@@ -50,23 +56,23 @@ Help them get each source they named:
 - **ChatGPT:** Settings → Data controls → Export data. The email has one zip.
 - **Claude Code history:** already on this computer in `~/.claude/projects`. Include it only if they named it at the start.
 
-If they chose to carry on from an earlier run, `extract.py` keeps its `notes/` only when the export files and the year match that run exactly. Otherwise it moves the old notes into an `older-run-...` folder and every month is read fresh, so a review is never stitched together from two different exports. Tell them which happened.
+If they chose to carry on from an earlier run, `extract.py` keeps a month's notes only when that month's words are exactly what was read last time. Any month that changed (a new export, Claude Code history that grew) has its old notes moved into an `older-run-...` folder and is read again, so a review is never stitched together from two different versions of their year. If they chose "Start fresh", add `--fresh` and every month is read again. Tell them what was kept.
 
 ## 3. Pull out their words
 
 Make a working folder, for example `~/year-in-full-<year>` (create it in step 1 if you collected pictures there first), then run:
 
 ```bash
-python3 scripts/extract.py --out ~/year-in-full-2026 --year 2026 <export.zip> [<another export.zip>] [--claude-code]
+python3 scripts/extract.py --out ~/year-in-full-2026 --year 2026 <export.zip> [<another export.zip>] [--claude-code] [--fresh] [--no-pictures]
 ```
 
-This writes `raw/<source>-YYYY-MM.md`, holding only the messages the person typed, with time and chat name, every one of them, repeats included. Months too big for one read are split into parts. Keys, tokens, passwords, card numbers and the like are replaced first, in chat names too. That's best effort, and names and other personal details stay in, since they're the person's own year. It also copies the pictures the AI made in their chats that year into `pictures-found/`, never photos they uploaded. Logs, data dumps, long code blocks and repeated pastes are squeezed out first, so nobody spends tokens on them. Tell the person how many of their messages were found per month, how many pictures, and the token estimate the script prints.
+This writes `raw/<source>-YYYY-MM.md`, holding only the messages the person typed, with time and chat name, every one of them, repeats included. Months too big for one read are split into parts. Keys, tokens, passwords, card numbers and the like are replaced first, in chat names too. That's best effort, and names and other personal details stay in, since they're the person's own year. It also copies the pictures the AI made in their chats that year into `pictures-found/`, never photos they uploaded. Add `--no-pictures` if they chose "Paintings only". Logs, data dumps, long code blocks and repeated pastes are squeezed out first, so nobody spends tokens on them. Tell the person how many of their messages were found per month, how many pictures, and the token estimate the script prints.
 
 On Max, read the whole year in one go. On Pro, tell them (without stopping) that a full year may run past one usage window, and that nothing is lost if it does: every finished month is saved, and a new session picks up where this one stopped.
 
 ## 4. Read every month in full
 
-Start one subagent per file in `raw/`, in parallel, on the Haiku model (in Claude Code, pass `model: "haiku"` to the Agent tool). Reading a month and taking notes with exact quotes is work Haiku does well, and it uses a fraction of the allowance. Keep the stronger model for steps 5 and 6. Pair up very small months (under about 60k characters) into one read. Give each subagent the brief in `references/month-read-brief.md`, with its file paths and output path filled in. Each one writes `notes/<file name>.md`. A reader's whole job is to read its raw files and write its notes file: give it nothing else to do.
+Start one subagent per file in `raw/`, in parallel, on the Haiku model (in Claude Code, pass `model: "haiku"` to the Agent tool). Reading a month and taking notes with exact quotes is work Haiku does well, and it uses a fraction of the allowance. Keep the stronger model for steps 5 and 6. Pair up very small months (under about 60k characters) into one read, and name its notes after both files, like `notes/chatgpt-2026-01+chatgpt-2026-02.md`. Give each subagent the brief in `references/month-read-brief.md`, with its file paths and output path filled in. Each one writes `notes/<file name>.md`. A reader's whole job is to read its raw files and write its notes file: give it nothing else to do.
 
 Skip any file that already has its notes file: that month was read in an earlier session.
 
@@ -80,11 +86,13 @@ Then follow `references/synthesis-guide.md` to find the patterns that only show 
 
 ## 6. Build the private page
 
-Copy `assets/page-template.html` into the working folder as `year-in-full.html`, along with `assets/room-stone.webp`, `assets/room-sky.mp4`, `assets/room-sky.jpg` and the `assets/fonts` folder. The fonts are bundled so the page never connects to the internet. The other three are the room on the first screen: a stone colonnade with clouds drifting past the arches, and a frame on the floor. Fill in every section marked `<!-- FILL -->`. Keep the person's quotes verbatim, typos included, and put every quote, caption and name in as plain text: write `&` as `&amp;`, `<` as `&lt;` and `>` as `&gt;`, and `"` as `&quot;` inside attributes. Nothing from their messages ever goes in as markup, a script or a link. Keep the template's Content-Security-Policy line exactly as it is: it stops the page from loading anything from the internet. The numbers at the top of What you made come from `stats.json`, which `extract.py` wrote in step 3; count the things made from the list you build.
+Copy `assets/page-template.html` into the working folder as `year-in-full.html`, along with `assets/room-stone.webp`, `assets/room-sky.mp4`, `assets/room-sky.jpg` and the `assets/fonts` folder. The fonts are bundled so the page never connects to the internet. The other three are the room on the first screen: a stone colonnade with clouds drifting past the arches, and a frame on the floor. Fill in every section marked `<!-- FILL -->`. Keep the person's quotes verbatim, typos included, and put every quote, caption and name in as plain text: write `&` as `&amp;`, `<` as `&lt;` and `>` as `&gt;`, and `"` as `&quot;` inside attributes. Nothing from their messages ever goes in as markup, a script or a link. Keep the template's Content-Security-Policy line exactly as it is: it stops the page from loading anything from the internet. When the page is filled, run `python3 scripts/check_page.py <working folder>/year-in-full.html`. It fails if anything was added that could run or reach the internet (usually a quote that went in as markup). Fix the page and run it again until it passes, before you open it. The numbers at the top of What you made come from `stats.json`, which `extract.py` wrote in step 3; count the things made from the list you build.
 
 The title has to celebrate their year (see the synthesis guide). It's written across the floor of the room.
 
 ## 7. Choose the pictures for the frames
+
+If they chose "Paintings only", skip to the last paragraph of this step: every frame gets a painting.
 
 The room has a frame for one picture, saved as `frame.jpg` in the working folder. Tapping it opens it large with a quote underneath, which you fill in the template's dialog: their own words that go best with the picture, and the date. Every section after the opening also has a framed picture beside it, saved in a `pictures` folder as `1.jpg`, `2.jpg` and so on, in page order (`.png` and `.webp` work too).
 
@@ -103,4 +111,4 @@ Open the page for them locally.
 
 ## 8. Hand it over
 
-Say what was read (sources, message counts, months) and what wasn't, in two or three lines. Point them to the page. Say in a few words which private topics it touches (health, money, a dispute, a relationship), and what you left out or kept general, so they know before they show it to anyone and can ask for more. Then list the pictures you chose, one line each (section, picture, why it fits), and say they can swap or drop any by asking. Add any name merges you weren't sure of, and the offer to make pictures for empty frames if that applies. Tell them what the working folder holds: the page, `raw/` (their messages), `notes/` (the month notes), `stats.json` and `pictures-found/`, all private. Give them the one line that deletes all of it, `rm -rf ~/year-in-full-<year>`, and say that deleting it doesn't change what Anthropic or OpenAI already keep of these chats under their own policies. Never offer to publish any of it.
+Say what was read (sources, message counts, months) and what wasn't, in two or three lines. Point them to the page. Say in a few words which private topics it touches (health, money, a dispute, a relationship), and what you left out or kept general, so they know before they show it to anyone and can ask for more. Then list the pictures you chose, one line each (section, picture, why it fits), and say they can swap or drop any by asking. Add any name merges you weren't sure of, and the offer to make pictures for empty frames if that applies. Tell them what the working folder holds: the page, `raw/` (their messages), `notes/` (the month notes), `stats.json` and `pictures-found/`, all private. Tell them that to delete it, they move the `year-in-full-<year>` folder in their home folder to the Trash (in Finder, Go > Home), and that deleting it doesn't change what Anthropic or OpenAI already keep of these chats under their own policies. Never delete it for them. Never offer to publish any of it.
