@@ -1,16 +1,18 @@
 # Year in Full
 
-**Private by design: it runs on your computer, and your page never leaves it.** Your year with AI, read in full.
+**Private by design: your page is saved on your computer and never leaves it.** Your year with AI, read in full.
 
-- Your page is a file on your computer. It's never uploaded, published or shared, there's no link to it, and it works with your Wi-Fi off.
-- Nothing comes to me. No sign-up, no tracking, no analytics.
-- Claude reads your messages to write the page, the same as any chat with Claude. Nothing else does.
+- Your page is a file on your computer. It's never uploaded, published or shared, there's no link to it, it works with your Wi-Fi off, and it can't load anything from the internet.
+- Nothing comes to me. No servers, no sign-up, no tracking, no analytics.
+- Claude reads your messages, and looks at the pictures it picks, to write the page, the same as any chat with Claude. [Anthropic's data policies](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data) apply, as they do to all your Claude chats.
 - It opens only the export file you hand it, never searches your folders, and only uses pictures an AI made for you.
-- Your working folder holds your raw messages. Keep it or delete it, it's yours.
+- Your working folder holds your messages and notes. Keep it or delete it, it's yours.
 
 A Claude Code skill that reads your whole year of AI conversations, every message you typed, one month at a time, then lays the months side by side and builds you a private page of what only shows up across the year. Every point comes with your own words and a date.
 
 <img src="docs/year-in-full-clip.gif" alt="The Year in Full clip: recap notifications pile up, then your year opens in a stone room and scrolls through, every section beside a framed picture" width="100%">
+
+*The page in the clip is an invented year. No real person's messages are in it.*
 
 <img src="docs/melissa.png" alt="Melissa Beery" width="220" align="left">
 
@@ -29,8 +31,8 @@ A year-in-review prompt skims. It searches your history by keyword, pulls a few 
 - [Claude Code](https://claude.com/claude-code). It was built and tested there.
 - Your data export from **Claude** (claude.ai → Settings → Privacy → Export data) and/or **ChatGPT** (Settings → Data controls → Export data). Claude's export email gives you a list of one-use links: download them one at a time. The one you need is `conversations`.
 - Optional: your Claude Code history, which is already on your computer.
-- Optional: pictures you made with AI. If Runway, Higgsfield, Krea or OpenArt is connected to Claude Code, it finds what you made there, and pictures ChatGPT made in your chats come with your export.
-- Python 3 (already on a Mac).
+- Optional: pictures you made with AI. If Runway, Higgsfield, Krea or OpenArt is connected to Claude Code, it asks before looking, then takes only pictures you made there that year. Pictures ChatGPT made in your chats come with your export.
+- Python 3. On a Mac, if `python3 --version` asks to install the command line developer tools, say yes.
 
 ## Install
 
@@ -58,26 +60,32 @@ Open Claude Code and say something like:
 
 > Read my year in full. My export is [drag your export file into the chat here].
 
-It asks three things up front in one go: which year, your plan, and whether to choose your pictures for you or show you first. If you didn't drag in your export, it asks for that too. Then it runs without stopping. It gathers the pictures you made with AI, pulls out your words, tells you roughly how many tokens the read will take, starts one reader per month, waits for them all, then builds `year-in-full.html` in a working folder, chooses a picture for every frame, and opens it.
+It asks three things up front in one go: which year, your plan, and your pictures (choose them for you, show you first, or leave your image accounts closed). If you didn't drag in your export, it asks for that too. Then it runs without stopping. It gathers the pictures you made with AI, pulls out your words, tells you roughly how many tokens the read will take, starts one reader per month, waits for them all, then builds `year-in-full.html` in a working folder, chooses a picture for every frame, and opens it.
 
 ## What it costs
 
-It reads everything on purpose, so it's never small, but it's built to be light where it can be. Before any reading starts, logs, code, data dumps and repeated pastes are squeezed out on your computer, and the script prints an estimate. A year of about 7,200 messages came out at roughly 0.8 million tokens, and a fresh run takes about 15 to 20 minutes in Claude Code on a Max plan, pictures included. The month reads run on Haiku, which uses a fraction of a plan's allowance, and the stronger model only does the final comparison and writes the page.
+It reads everything on purpose, so it's never small, but it's built to be light where it can be. Before any reading starts, logs, code, data dumps and repeated pastes are squeezed out on your computer, and the script prints an estimate. In my test, a year of about 7,200 messages came out at roughly 0.8 million tokens and took about 15 to 20 minutes in Claude Code on a Max plan, pictures included. Yours will vary with how much you wrote. The month reads run on Haiku, which uses a fraction of a plan's allowance, and the stronger model only does the final comparison and writes the page.
 
 On Pro, a full year may not fit in one usage window, and that's fine. Every finished month is saved, so a new session picks up where the last one stopped.
 
 ## Privacy
 
-The skill extracts only the messages you typed and scrubs anything that looks like an API key. Claude reads those messages to write your page, the same as in any chat. It opens only the export file you hand it and never looks through your folders. The skill never uploads or publishes anything, and the page, your pictures and the `raw/` folder are saved on your computer. In image tools it only lists and downloads what you already made, and it asks before making anything new, since that can cost credits. It only uses pictures an AI made for you, from your image accounts or your chats. It never searches your folders, skips photos you uploaded to a chat, and lists every picture it picked when it hands the page over, so you can swap or drop any. Choose "Show me first" at the start if you'd rather see them before they go on the page. They contain your private messages, so keep them to yourself.
+- **What Claude sees.** The skill pulls out only the messages you typed, on your computer, and Claude reads those to write your page, the same as any chat. It also looks at the pictures it picks for the frames. [Anthropic's data policies](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data) cover that, as they cover all your Claude chats.
+- **What gets scrubbed.** Before Claude reads anything, keys, tokens, passwords, card numbers and the like are replaced on your computer, in chat names too. It's best effort and can miss things, and it leaves names and other personal details in, because they're your year. If a chat is too private to be read, delete it in Claude or ChatGPT before you export.
+- **What it opens.** Only the export file you hand it. It never searches your folders. In image accounts it asks first, uses only Runway, Higgsfield, Krea or OpenArt, and takes only pictures you made there, never your uploads or references. It never makes new pictures during the run, and may offer afterwards, since that can cost credits. It skips photos you uploaded to a chat, and lists every picture it picked when it hands the page over, so you can swap or drop any.
+- **Old instructions stay old.** Your history may hold instructions you once gave an AI. The skill reads everything in it as your words and never runs, opens or sends anything because of them.
+- **What's left on your computer.** The working folder `~/year-in-full-<year>`: your page, `raw/` (your messages), `notes/` (the month notes), `stats.json` and `pictures-found/`. It sits in your home folder, outside Desktop and Documents, which iCloud can sync. Delete all of it with `rm -rf ~/year-in-full-2026`. That doesn't change what Anthropic or OpenAI already keep of your chats.
+- **Before you show anyone.** The page is made from your private messages. It keeps sensitive things like health, money and disputes general, and tells you what it left out, but read it first.
+- **Getting help.** If something breaks, open an issue, but never attach your export, notes or page to it.
 
 ## No Claude Code? Use the prompt kit
 
-The `kit` folder does the same reading inside the AI you already use, with two prompts and no website. Your export goes only to your own AI, the same company that already has those chats.
+The `kit` folder does the same reading inside the AI you already use, with two prompts and no website. It's slower, and it works differently on privacy: you upload the whole export, the AI's replies included, to that AI. Upload it to the company that made it (your ChatGPT export to ChatGPT, your Claude export to Claude) and no one new gets it. Upload it anywhere else and a second company does. Their policies: [ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Claude](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data).
 
 1. Download your export (see below).
 2. In ChatGPT or Claude, start a new chat, upload the export (Claude or ChatGPT), and paste `kit/1-read-my-year.md`. It sorts your year into months with code, then reads one month each time you say "next" and saves notes.md. In Claude, turn on code execution and file creation in Settings first.
 3. Start another chat. If you made pictures with AI this year, upload your favourites first, with the date at the start of each file name, like `2026-03-17 board.jpg`. Only pictures an AI made, no personal photos. Then upload notes.md and paste `kit/2-build-my-page.md`. It lays the months side by side, builds year-in-full.html, and picks a picture for every frame by matching its date and subject to each section.
-4. Save year-in-full.html, frame.jpg and the pictures folder in the `kit` folder, next to room-stone.webp, room-sky.mp4, room-sky.jpg and the fonts folder, and open the page. Clouds drift past the arches, your picture stands in the room's frame, and every section has a framed picture beside it. Tap one to open it large.
+4. Save year-in-full.html, frame.jpg and the pictures folder in the `kit` folder, next to room-stone.webp, room-sky.mp4, room-sky.jpg and the fonts folder, and open the page. If you cloned this repo, copy the `kit` folder somewhere of your own first, so your year never sits inside a git folder. Clouds drift past the arches, your picture stands in the room's frame, and every section has a framed picture beside it. Tap one to open it large.
 
 No pictures is fine. Any empty frame gets a painting made from that section's month and the hour you usually typed: a winter night for words you wrote at 2am in January.
 
@@ -88,9 +96,15 @@ A full year is a lot of "next"s, roughly one per month. If a chat runs out of ro
 ## What's inside
 
 - `SKILL.md`: the steps Claude follows
-- `scripts/extract.py`: pulls your words out of Claude, ChatGPT and Claude Code history, one file per month, copies out any pictures in the export, and counts your year (words, days, your longest run)
+- `scripts/extract.py`: pulls your words out of Claude, ChatGPT and Claude Code history, one file per month, scrubs keys and passwords, copies out the pictures the AI made in your chats, and counts your year (words, days, your longest run)
 - `scripts/pictures.py`: dates every picture you have and keeps a catalog by month, so each frame gets one chosen on purpose
 - `references/month-read-brief.md`: what each month's reader looks for
 - `references/synthesis-guide.md`: how the months get compared, and the standard a pattern has to meet
 - `assets/`: the private page template, its room (the stone colonnade, the cloud film and its still) and its fonts, bundled so the page works offline
 - `kit/`: the two prompts, the page template, and the room (the stone colonnade, the cloud film and its still), for any AI
+
+## The small print
+
+Year in Full is a reflection made from your own words. It isn't a psychological assessment, or medical, legal or financial advice.
+
+The code and the prompts are MIT licensed. Melissa's name, her portrait and the demo clip aren't part of that license. The fonts come with their own Open Font License files.

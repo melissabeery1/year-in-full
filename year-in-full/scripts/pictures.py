@@ -9,7 +9,8 @@ gets a picture chosen on purpose (by date and by what it shows), not just the ne
       Date every picture in the folder (from the catalog, the picture's own date, or the file)
       and write catalog.md grouped by month.
 
-Everything stays on this computer.
+Only works on a folder called pictures-found inside a year-in-full-<year> working folder,
+so it can never be pointed at Downloads, Desktop or a photo library. Nothing is sent anywhere.
 """
 import argparse, json, os, re, struct, subprocess, sys
 from collections import defaultdict
@@ -78,19 +79,28 @@ def mac_date(path):
         return None
 
 
+def check_folder(folder):
+    """Refuse anything but <somewhere>/year-in-full-<year>/pictures-found."""
+    folder = os.path.realpath(folder)
+    if os.path.basename(folder) != 'pictures-found' or not os.path.basename(os.path.dirname(folder)).startswith('year-in-full'):
+        sys.exit(f'pictures.py only works on a pictures-found folder inside a year-in-full working folder, not {folder}.')
+    return folder
+
+
 def build(folder):
     cat = load(folder)
     for f in sorted(os.listdir(folder)):
         p = os.path.join(folder, f)
         if not IMG.search(f) or os.path.getsize(p) < 20_000:
             continue
-        if f.lower().endswith('.heic'):                     # Chrome can't show .heic, so make a .jpg (Mac only)
+        if f.lower().endswith('.heic'):                     # Chrome can't show .heic, so add a .jpg copy (Mac only)
             j = os.path.splitext(f)[0] + '.jpg'
-            if subprocess.run(['sips', '-s', 'format', 'jpeg', p, '--out', os.path.join(folder, j)],
-                              capture_output=True).returncode == 0:
-                cat[j] = {**cat.pop(f, {}), 'date': cat.get(f, {}).get('date') or mac_date(p)}
-                os.remove(p)
-                f, p = j, os.path.join(folder, j)
+            meta = cat.pop(f, {})
+            if not os.path.exists(os.path.join(folder, j)) and subprocess.run(
+                    ['sips', '-s', 'format', 'jpeg', p, '--out', os.path.join(folder, j)], capture_output=True).returncode != 0:
+                continue
+            cat[j] = {**meta, **cat.get(j, {}), 'date': cat.get(j, {}).get('date') or meta.get('date') or mac_date(p)}
+            f, p = j, os.path.join(folder, j)              # the original .heic stays where it is
         e = cat.setdefault(f, {})
         if not e.get('date'):
             d = exif_date(p) or mac_date(p)
@@ -98,7 +108,7 @@ def build(folder):
                 e['date'] = d
             else:
                 e['date'], e['date_is_guess'] = datetime.fromtimestamp(os.path.getmtime(p)).strftime('%Y-%m-%d'), True
-    cat = {k: v for k, v in cat.items() if os.path.exists(os.path.join(folder, k))}
+    cat = {k: v for k, v in cat.items() if os.path.exists(os.path.join(folder, k)) and not k.lower().endswith('.heic')}
     save(folder, cat)
 
     by = defaultdict(list)
@@ -135,7 +145,7 @@ def main():
     b = sp.add_parser('build')
     b.add_argument('folder')
     x = ap.parse_args()
-    folder = os.path.expanduser(x.folder)
+    folder = check_folder(os.path.expanduser(x.folder))
     os.makedirs(folder, exist_ok=True)
     if x.cmd == 'add':
         cat = load(folder)

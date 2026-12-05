@@ -8,9 +8,12 @@ Reads any mix of:
   - your Claude Code history (pass --claude-code; reads ~/.claude/projects)
 
 Writes raw/<source>-YYYY-MM.md (only the messages YOU typed, with time and chat name),
-splitting any month too big to read in one go. Copies any pictures in the export to
-pictures-found/ for the page's frames. Long pastes are trimmed. Anything that
-looks like an API key is replaced with [key removed]. Nothing leaves your computer.
+splitting any month too big to read in one go. Copies the pictures the AI made in your
+chats that year to pictures-found/ for the page's frames. Long pastes are trimmed.
+Anything that looks like a key, token, password or card number is replaced first, in
+chat names too. This is best effort: it can't catch every private detail. Counts the
+year from every message you sent, before anything is trimmed. This script sends
+nothing anywhere.
 
 Usage:
   python3 extract.py --out ~/year-in-full-2026 --year 2026 path/to/export.zip [more exports...] [--claude-code]
@@ -18,8 +21,41 @@ Usage:
 import argparse, collections, glob, hashlib, io, json, os, re, sys, zipfile
 from datetime import datetime, timezone
 
-KEY = re.compile(r'(sk-ant-[A-Za-z0-9_\-]{10,}|sk-proj-[A-Za-z0-9_\-]{10,}|sk-[A-Za-z0-9]{30,}|'
-                 r'AIza[0-9A-Za-z_\-]{30,}|xai-[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{30,}|gh[pousr]_[A-Za-z0-9]{30,})')
+VERSION = 2          # part of the run fingerprint, so notes from an older script aren't reused
+KEY = re.compile(r'(sk-ant-[A-Za-z0-9_\-]{10,}|sk-proj-[A-Za-z0-9_\-]{10,}|sk-or-[A-Za-z0-9_\-]{20,}|sk-[A-Za-z0-9]{30,}|'
+                 r'(?:sk|rk|pk)_(?:live|test)_[A-Za-z0-9]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_\-]{30,}|xai-[A-Za-z0-9]{20,}|'
+                 r'hf_[A-Za-z0-9]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}|xox[abeprs]-[A-Za-z0-9\-]{10,}|'
+                 r'eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,})')
+PEM = re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----.*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)', re.S)
+BEARER = re.compile(r'(?i)\b(bearer|token|authorization:?)\s+[A-Za-z0-9._~+/\-]{20,}=*')
+URL_LOGIN = re.compile(r'(\b[a-z][a-z0-9+.\-]*://)[^/\s:@]+:[^/\s@]+@', re.I)
+SECRET_ASSIGN = re.compile(r'(?i)\b(password|passwd|pwd|passcode|pass code|pin code|pin number|api[_ \-]?key|access[_ \-]?token|'
+                           r'client[_ \-]?secret|secret[_ \-]?key|recovery codes?|backup codes?)(\s*(?:is|was|:|=|->)\s*)["\']?([^\s"\',;]{3,})'
+                           r'|\b(secret|token|pin)(\s*[:=]\s*)["\']?([^\s"\',;]{3,})')
+CARD = re.compile(r'\b(?:\d[ \-]?){12,18}\d\b')
+SSN = re.compile(r'\b\d{3}-\d{2}-\d{4}\b')
+
+
+def luhn(digits):
+    s, alt = 0, False
+    for d in reversed(digits):
+        d = int(d)
+        if alt:
+            d = d * 2 - 9 if d > 4 else d * 2
+        s, alt = s + d, not alt
+    return s % 10 == 0
+
+
+def scrub(t):
+    """Best effort: replace keys, tokens, passwords, logins in links, card numbers and US social security numbers."""
+    t = PEM.sub('[private key removed]', t)
+    t = KEY.sub('[key removed]', t)
+    t = BEARER.sub(lambda m: m.group(1) + ' [key removed]', t)
+    t = URL_LOGIN.sub(lambda m: m.group(1) + '[login removed]@', t)
+    t = SECRET_ASSIGN.sub(lambda m: (m.group(1) or m.group(4)) + (m.group(2) or m.group(5)) + '[removed]', t)
+    t = CARD.sub(lambda m: '[card number removed]' if 13 <= len(re.sub(r'\D', '', m.group(0))) <= 19
+                 and luhn(re.sub(r'\D', '', m.group(0))) else m.group(0), t)
+    return SSN.sub('[number removed]', t)
 SKIP_CC = re.compile(r'^\s*(<command-|<local-command|<system-reminder|Caveat:|\[Request interrupted|<bash-|'
                      r'<task-notification|<user-prompt-submit-hook)')
 MAX_CHARS = 280_000   # one reader reads one file; bigger months get split
@@ -47,13 +83,18 @@ def squeeze_data(t):
     return '\n'.join(out)
 
 
-def clean(t):
+def squeezed(t):
+    """Their words with machine output (system notes, long code blocks, logs) taken out, nothing trimmed yet."""
     t = re.sub(r'<system-reminder>.*?</system-reminder>', '', t, flags=re.S).strip()
     t = FENCE.sub(lambda m: m.group(0) if m.group(1).count('\n') <= 3 else f'[code block, {m.group(1).count(chr(10))} lines]', t)
-    t = squeeze_data(t)
+    return squeeze_data(t)
+
+
+def clean(t):
+    t = squeezed(scrub(t))                      # scrub first, so a trim can never leave half a key behind
     if len(t) > 4000:
         t = t[:1500] + '\n[... long paste trimmed ...]\n' + t[-500:]
-    return KEY.sub('[key removed]', t)
+    return t
 
 
 def load_json_from(path):
@@ -87,7 +128,7 @@ def from_export(data):
     """Yield (timestamp, chat name, text, source) from a Claude or ChatGPT export."""
     for c in data:
         if 'chat_messages' in c:                                   # Claude
-            name = (c.get('name') or 'untitled').strip()
+            name = scrub((c.get('name') or 'untitled').strip())
             for m in c.get('chat_messages', []):
                 if m.get('sender') != 'human':
                     continue
@@ -96,7 +137,7 @@ def from_export(data):
                 if t:
                     yield iso(m.get('created_at')), name, t, 'claude'
         elif 'mapping' in c:                                       # ChatGPT
-            name = (c.get('title') or 'untitled').strip()
+            name = scrub((c.get('title') or 'untitled').strip())
             for node in (c.get('mapping') or {}).values():
                 m = (node or {}).get('message') or {}
                 if (m.get('author') or {}).get('role') != 'user':
@@ -134,8 +175,9 @@ def from_claude_code():
 
 def write_month(out, source, month, rows):
     rows.sort()
-    # Pasted the same long message again this month? Keep the first, note the repeats.
-    norm = lambda t: re.sub(r'\W+', ' ', t.lower()).strip()[:300]
+    # Pasted the exact same long message again this month? Keep the first and note the days it came back.
+    # Short messages are always kept, every time: a line repeated across the year can be the finding.
+    norm = lambda t: hashlib.sha1(re.sub(r'\W+', ' ', t.lower()).strip().encode()).hexdigest()
     first, again, kept = {}, collections.defaultdict(list), []
     for ts, name, t in rows:
         k = norm(t) if len(t) > 300 else None
@@ -165,7 +207,7 @@ def write_month(out, source, month, rows):
     parts.append((cur, cnt))
     names = []
     for i, (body, cnt) in enumerate(parts):
-        suffix = '' if len(parts) == 1 else '-' + 'abcdefghij'[i]
+        suffix = '' if len(parts) == 1 else f'-{i + 1:02d}'
         fn = f'{source}-{month}{suffix}.md'
         with open(os.path.join(out, 'raw', fn), 'w') as o:
             o.write(f'# Your messages in {source}, {month}{" (part " + str(i + 1) + ")" if len(parts) > 1 else ""}\n\n{body}')
@@ -177,12 +219,14 @@ IMG = re.compile(r'\.(png|jpe?g|webp|gif|heic)$', re.I)
 
 
 def chatgpt_picture_info(data):
-    """In a ChatGPT export, find each picture's file id, its date, the chat, and the prompt typed just before it."""
+    """In a ChatGPT export, find each picture's file id, its date, the chat, and the prompt typed just before it.
+    A picture counts as made by the AI only when an image tool returned it with generation details.
+    Anything else (photos they uploaded, files from elsewhere) is marked 'other' and never copied."""
     info = {}
     for c in data:
         if 'mapping' not in c:
             continue
-        chat = (c.get('title') or 'untitled').strip()
+        chat = scrub((c.get('title') or 'untitled').strip())
         msgs = [(n or {}).get('message') or {} for n in (c.get('mapping') or {}).values()]
         msgs = sorted((m for m in msgs if m), key=lambda m: m.get('create_time') or 0)
         last_prompt = ''
@@ -195,14 +239,19 @@ def chatgpt_picture_info(data):
             for p in parts:
                 if isinstance(p, dict) and str(p.get('asset_pointer', '')).count('://'):
                     fid = p['asset_pointer'].split('://', 1)[1]
+                    md = p.get('metadata') or {}
+                    gen = md.get('dalle') if isinstance(md.get('dalle'), dict) else md.get('generation')
+                    made = role == 'tool' and isinstance(gen, dict)
+                    gen = gen if made else {}
+                    prompt = (gen.get('prompt') if made else '') or (last_prompt if made else '')
                     info[fid] = {'date': iso(m.get('create_time') or c.get('create_time'))[:10], 'chat': chat,
-                                 'prompt': KEY.sub('[key removed]', (text if role == 'user' else last_prompt)[:300]),
-                                 'kind': 'uploaded' if role == 'user' else 'made', 'from': 'ChatGPT export'}
+                                 'prompt': scrub(prompt)[:300], 'kind': 'made' if made else 'other', 'from': 'ChatGPT export'}
     return info
 
 
-def copy_pictures(paths, dest, info):
-    """Copy the pictures the AI made in chat into dest, with their date, chat and prompt in catalog.json. Uploaded photos are skipped."""
+def copy_pictures(paths, dest, info, year):
+    """Copy the pictures the AI made in chat that year into dest, with their date, chat and prompt in catalog.json.
+    Uploaded photos, and anything the export can't show was made by the AI, are never copied."""
     os.makedirs(dest, exist_ok=True)
     cat_path = os.path.join(dest, 'catalog.json')
     cat = json.load(open(cat_path)) if os.path.exists(cat_path) else {}
@@ -216,14 +265,12 @@ def copy_pictures(paths, dest, info):
                 if not IMG.search(name) or name.startswith('__MACOSX') or z.getinfo(name).file_size < 20_000:
                     continue
                 base = os.path.basename(name)
+                meta = next((v for k, v in info.items() if base.startswith(k)), None)
+                if not meta or meta.get('kind') != 'made' or not meta.get('date', '').startswith(year):
+                    continue                            # only pictures the AI made in chat that year, never uploads
                 with z.open(name) as src, open(os.path.join(dest, base), 'wb') as dst:
                     dst.write(src.read())
                 n += 1
-                meta = next((v for k, v in info.items() if base.startswith(k)), None)
-                if not meta or meta.get('kind') != 'made':
-                    os.remove(os.path.join(dest, base))   # only pictures the AI made in chat, never photos they uploaded
-                    n -= 1
-                    continue
                 cat[base] = meta
     with open(cat_path, 'w') as f:
         json.dump(cat, f, indent=1)
@@ -238,10 +285,18 @@ def main():
     ap.add_argument('--claude-code', action='store_true', help='also read your Claude Code history')
     a = ap.parse_args()
     out = os.path.expanduser(a.out)
-    os.makedirs(os.path.join(out, 'raw'), exist_ok=True)
-    os.makedirs(os.path.join(out, 'notes'), exist_ok=True)
-
-    seen, by = set(), collections.defaultdict(list)
+    os.makedirs(out, exist_ok=True)
+    # Fingerprint this run (the exact export files, the year, the sources, this script's version). Notes from an
+    # earlier run are reused only when it matches, so a review is never stitched together from two different exports.
+    fp = hashlib.sha256(f'v{VERSION}|{a.year}|cc={a.claude_code}'.encode())
+    for p in sorted(os.path.expanduser(x) for x in a.exports):
+        if os.path.isdir(p):
+            p = os.path.join(p, 'conversations.json')
+        with open(p, 'rb') as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b''):
+                fp.update(chunk)
+    fp = fp.hexdigest()[:16]
+    seen, by, every = set(), collections.defaultdict(list), []
     loaded = [load_json_from(os.path.expanduser(p)) for p in a.exports]
     sources = [from_export(d) for d in loaded]
     pic_info = {}
@@ -253,24 +308,47 @@ def main():
         for ts, name, t, src in gen:
             if not ts.startswith(a.year):
                 continue
-            t = clean(t)
-            h = hashlib.md5((src + t).encode()).hexdigest()
-            if len(t) < 2 or h in seen:
+            # The same record twice (the same export added twice, or a resumed Claude Code session copying its
+            # history into a new file) has the same source, minute, chat and words. Real repeats are kept.
+            h = hashlib.md5('\x1f'.join((src, ts, name, t)).encode()).hexdigest()
+            if h in seen:
                 continue
             seen.add(h)
-            by[(src, ts[:7])].append((ts, name, t))
+            every.append((ts, name, t))
+            c = clean(t)
+            if len(c) >= 2:
+                by[(src, ts[:7])].append((ts, name, c))
 
     if not by:
         sys.exit(f'Found no messages from {a.year}. Check the export paths and the --year.')
+    run_path = os.path.join(out, 'run.json')
+    old = json.load(open(run_path)).get('fingerprint') if os.path.exists(run_path) else None
+    notes_dir = os.path.join(out, 'notes')
+    if os.path.isdir(notes_dir) and os.listdir(notes_dir) and old != fp:
+        aside = os.path.join(out, 'older-run-' + datetime.now().strftime('%Y%m%d-%H%M%S'))
+        os.makedirs(aside)
+        os.rename(notes_dir, os.path.join(aside, 'notes'))
+        print(f'These exports differ from the last run here, so its notes were moved to {aside} and every month will be read fresh.')
+    elif old == fp and os.path.isdir(notes_dir) and os.listdir(notes_dir):
+        print(f'Same exports as the last run here: the {len(os.listdir(notes_dir))} months already read will be kept.')
+    raw_dir = os.path.join(out, 'raw')
+    if os.path.isdir(raw_dir):                      # raw/ is rebuilt from the export every time
+        for f in os.listdir(raw_dir):
+            os.remove(os.path.join(raw_dir, f))
+    os.makedirs(raw_dir, exist_ok=True)
+    os.makedirs(notes_dir, exist_ok=True)
+    with open(run_path, 'w') as f:
+        json.dump({'fingerprint': fp, 'year': a.year, 'claude_code': a.claude_code, 'made': datetime.now().isoformat(timespec='seconds')}, f)
     total = 0
     print(f'Wrote to {out}/raw:')
     for (src, month), rows in sorted(by.items()):
         for fn, size, cnt in write_month(out, src, month, rows):
             print(f'  {fn:28} {cnt:6} messages  {size // 1000:5}k chars')
         total += len(rows)
-    print(f'{total} of your messages from {a.year}.')
+    print(f'{len(every)} of your messages from {a.year}.')
     # The year in numbers, counted here so the page's numbers are exact (an AI counting by eye drifts).
-    all_rows = [r for rows in by.values() for r in rows]
+    # Counted from every message they sent, before anything was trimmed. Words leave out logs and long code.
+    all_rows = every
     days = sorted({datetime.strptime(ts[:10], '%Y-%m-%d').date() for ts, _, _ in all_rows})
     best = run = 1
     for d0, d1 in zip(days, days[1:]):
@@ -278,7 +356,7 @@ def main():
         best = max(best, run)
     per_month = collections.Counter(ts[:7] for ts, _, _ in all_rows)
     top = per_month.most_common(1)[0]
-    stats = {'messages': len(all_rows), 'words_typed': sum(len(t.split()) for _, _, t in all_rows),
+    stats = {'messages': len(all_rows), 'words_typed': sum(len(squeezed(t).split()) for _, _, t in all_rows),
              'days_active': len(days), 'longest_streak_days': best if days else 0,
              'chats': len({n for _, n, _ in all_rows}),
              'busiest_month': datetime.strptime(top[0], '%Y-%m').strftime('%B'), 'busiest_month_messages': top[1],
@@ -293,8 +371,9 @@ def main():
     files = len(os.listdir(os.path.join(out, 'raw')))
     est = round((chars / 4 + files * 12_000) * 1.25 / 100_000) / 10
     print(f'Reading it all will take roughly {est} million tokens across {files} reads, plus the final comparison.')
-    n = copy_pictures(a.exports, os.path.join(out, 'pictures-found'), pic_info)
-    print(f'{n} pictures the AI made in your chats, copied to {out}/pictures-found.' if n else 'No AI-made pictures inside the export.')
+    n = copy_pictures(a.exports, os.path.join(out, 'pictures-found'), pic_info, a.year)
+    print(f'{n} pictures the AI made in your chats in {a.year}, copied to {out}/pictures-found.' if n else f'No AI-made pictures from {a.year} inside the export.')
+    print(f'Everything is in {out}: raw/ and notes/ hold your private messages. Delete it all with: rm -rf "{out}"')
 
 
 if __name__ == '__main__':

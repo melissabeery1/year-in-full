@@ -2,3 +2,21 @@
 year-in-full.zip
 older versions/
 sample/
+
+# Anyone's own year: never commit it. Run Year in Full outside this repo.
+year-in-full-*/
+raw/
+notes/
+notes.md
+stats.json
+run.json
+pictures-found/
+pictures/
+older-run-*/
+year-in-full.html
+frame.jpg
+conversations*.json
+*.zip
+kit/*.jpg
+!kit/room-sky.jpg
+__pycache__/
