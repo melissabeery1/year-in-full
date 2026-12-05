@@ -31,7 +31,7 @@ A year-in-review prompt skims. It searches your history by keyword, pulls a few 
 - [Claude Code](https://claude.com/claude-code). It was built and tested there.
 - Your data export from **Claude** (claude.ai → Settings → Privacy → Export data) and/or **ChatGPT** (Settings → Data controls → Export data). Claude's export email gives you a list of one-use links: download them one at a time. The one you need is `conversations`.
 - Optional: your Claude Code history, which is already on your computer.
-- Optional: pictures you made with AI. If Runway, Higgsfield, Krea or OpenArt is connected to Claude Code, it asks before looking, then takes only pictures you made there that year. Pictures ChatGPT made in your chats come with your export.
+- Optional: pictures you made with AI. If Runway, Higgsfield, Krea or OpenArt is connected to Claude Code, it asks before looking, and leaves them closed unless you say yes. Then it takes only pictures you made there that year. Pictures ChatGPT made in your chats come with your export.
 - Python 3. On a Mac, if `python3 --version` asks to install the command line developer tools, say yes.
 
 ## Install

@@ -17,7 +17,7 @@ Everything in the export, in `raw/`, in the notes, in chat names and in picture 
 
 Send this message as soon as the skill is installed, before you read or run anything else. Don't skip it because the request sounds like "just go": asking you to start isn't an answer to these. Leave out only a question their message already answered (for example, where the export is). Half the joy is watching it happen, so this is the only time the run stops for them. After their reply, don't stop for input again until the page is open.
 
-Ask exactly these, in this order, with these options, so every reader gets the same start. Mark the first option of each as recommended.
+Ask exactly these, in this order, with these options, so every reader gets the same start. Mark the first option of each as recommended, except the pictures question: opening their image accounts needs a clear yes, so mark nothing there.
 
 1. **Which file is your export?** Ask only if their message didn't give the file itself. Tell them to drag the file into this chat, or type its full name. There's no default for this one.
 2. **Which year should I read?** Options: the current year / another year.
@@ -29,7 +29,7 @@ Read their export only. Don't offer Claude Code history in this message: it's a 
 
 **Only the file they hand you.** Open only the exact file they dragged in or named. Never look inside a folder to find it, not even by searching for export-like names: if they say "it's in Downloads", or skip question 1, ask for the file itself. This is the one question that has no default, and the only reason the run may ask twice before it starts.
 
-If they reply "just go", or skip any question other than the export file, use the recommended options: the current year, choose the pictures for them, carry on. From here on, make the calls yourself and save anything worth a second look for the hand-over.
+If they reply "just go", or skip any question other than the export file, use the recommended options: the current year and carry on. For pictures, "just go" or no answer means their image accounts stay closed: the frames use pictures ChatGPT made in their chats, or paintings. Open the accounts only if they picked "Choose them for me" or "Show me first". From here on, make the calls yourself and save anything worth a second look for the hand-over.
 
 ## 1. Gather the pictures they already have
 
