@@ -23,4 +23,4 @@ Write your findings to `<NOTES PATH>`, with these sections. Every point needs an
 7. **Ten lines that show how they see the world,** verbatim and dated.
 8. **Your read.** Three to five sentences on what this stretch was about underneath the work, each tied to quotes above.
 
-Aim for 1,500 to 3,000 words. Report back in one paragraph only: the notes path and the single most surprising finding.
+Aim for 1,500 to 3,000 words for a full month, and less for a short one. Never pad. Report back in one paragraph only: the notes path and the single most surprising finding.
